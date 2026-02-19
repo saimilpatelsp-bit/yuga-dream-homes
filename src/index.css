@@ -2,94 +2,83 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+
+/* ===== YUGA REALTORS DESIGN SYSTEM =====
+   Deep Charcoal + Orange + White
+   All colors in HSL
 */
 
 @layer base {
   :root {
+    /* Core brand palette */
     --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    --foreground: 0 0% 10%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card: 0 0% 98%;
+    --card-foreground: 0 0% 10%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover-foreground: 0 0% 10%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    /* Primary = charcoal */
+    --primary: 0 0% 10%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    /* Secondary = off-white cream */
+    --secondary: 30 15% 96%;
+    --secondary-foreground: 0 0% 10%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 30 10% 94%;
+    --muted-foreground: 0 0% 45%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    /* Accent = orange */
+    --accent: 25 86% 51%;
+    --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive-foreground: 0 0% 98%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --border: 30 10% 88%;
+    --input: 30 10% 88%;
+    --ring: 25 86% 51%;
 
-    --radius: 0.5rem;
+    --radius: 0.375rem;
 
+    /* Brand custom tokens */
+    --charcoal: 0 0% 10%;
+    --charcoal-light: 0 0% 16%;
+    --charcoal-soft: 0 0% 22%;
+    --orange: 25 86% 51%;
+    --orange-light: 25 86% 61%;
+    --orange-glow: 25 86% 51%;
+    --cream: 30 25% 97%;
+    --cream-dark: 30 15% 92%;
+
+    /* Typography */
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'Inter', system-ui, sans-serif;
+
+    /* Shadows */
+    --shadow-card: 0 4px 24px -4px hsl(0 0% 0% / 0.10);
+    --shadow-card-hover: 0 12px 40px -8px hsl(0 0% 0% / 0.18);
+    --shadow-orange: 0 8px 32px -8px hsl(25 86% 51% / 0.35);
+    --shadow-hero: 0 0 120px 40px hsl(0 0% 0% / 0.5);
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(160deg, hsl(0 0% 0% / 0.75) 0%, hsl(0 0% 0% / 0.4) 50%, hsl(25 86% 30% / 0.25) 100%);
+    --gradient-orange: linear-gradient(135deg, hsl(25 86% 51%), hsl(25 86% 61%));
+    --gradient-charcoal: linear-gradient(160deg, hsl(0 0% 10%), hsl(0 0% 18%));
+    --gradient-section: linear-gradient(180deg, hsl(30 25% 97%), hsl(0 0% 100%));
+
+    /* Sidebar vars (keep for shadcn compat) */
     --sidebar-background: 0 0% 98%;
-
     --sidebar-foreground: 240 5.3% 26.1%;
-
     --sidebar-primary: 240 5.9% 10%;
-
     --sidebar-primary-foreground: 0 0% 98%;
-
     --sidebar-accent: 240 4.8% 95.9%;
-
     --sidebar-accent-foreground: 240 5.9% 10%;
-
     --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
 }
@@ -99,7 +88,109 @@ All colors MUST be HSL.
     @apply border-border;
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     @apply bg-background text-foreground;
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer components {
+  /* Nav link hover */
+  .nav-link {
+    @apply relative text-sm font-medium tracking-wide transition-colors duration-200;
+    color: hsl(var(--foreground));
+  }
+  .nav-link::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-0 h-0.5 transition-all duration-300;
+    background: hsl(var(--orange));
+  }
+  .nav-link:hover::after {
+    @apply w-full;
+  }
+  .nav-link:hover {
+    color: hsl(var(--orange));
+  }
+
+  /* Scrolled nav version */
+  .nav-link-light {
+    color: hsl(var(--primary-foreground) / 0.9);
+  }
+  .nav-link-light:hover {
+    color: hsl(var(--orange-light));
+  }
+  .nav-link-light::after {
+    background: hsl(var(--orange-light));
+  }
+
+  /* Section label */
+  .section-label {
+    @apply text-xs font-semibold tracking-[0.25em] uppercase;
+    color: hsl(var(--orange));
+  }
+
+  /* Display heading */
+  .display-heading {
+    font-family: var(--font-display);
+    @apply font-bold leading-tight;
+  }
+
+  /* Card hover lift */
+  .property-card {
+    @apply overflow-hidden rounded-xl transition-all duration-300;
+    background: hsl(var(--card));
+    box-shadow: var(--shadow-card);
+  }
+  .property-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  /* Orange CTA button */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-none px-8 py-4 text-sm font-semibold tracking-widest uppercase transition-all duration-300;
+    background: hsl(var(--orange));
+    color: hsl(var(--accent-foreground));
+  }
+  .btn-primary:hover {
+    background: hsl(var(--orange-light));
+    box-shadow: var(--shadow-orange);
+    transform: translateY(-1px);
+  }
+
+  /* Outline button */
+  .btn-outline {
+    @apply inline-flex items-center gap-2 rounded-none border-2 px-8 py-4 text-sm font-semibold tracking-widest uppercase transition-all duration-300;
+    border-color: hsl(var(--orange));
+    color: hsl(var(--orange));
+  }
+  .btn-outline:hover {
+    background: hsl(var(--orange));
+    color: hsl(var(--accent-foreground));
+  }
+
+  /* Input field */
+  .form-input {
+    @apply w-full border-0 border-b-2 bg-transparent px-0 py-3 text-sm transition-colors duration-200 outline-none placeholder:text-muted-foreground;
+    border-color: hsl(var(--border));
+    color: hsl(var(--foreground));
+  }
+  .form-input:focus {
+    border-color: hsl(var(--orange));
+  }
+
+  /* Orange divider */
+  .orange-divider {
+    @apply h-1 w-12;
+    background: hsl(var(--orange));
   }
 }

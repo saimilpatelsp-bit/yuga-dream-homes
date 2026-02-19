@@ -1,0 +1,126 @@
+import { ArrowRight, ChevronDown } from "lucide-react";
+import heroBg from "@/assets/hero-bg.jpg";
+
+export default function YugaHero() {
+  const scrollTo = (id: string) => {
+    document.querySelector(id)?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  return (
+    <section
+      id="home"
+      className="relative min-h-screen flex items-center justify-center overflow-hidden"
+    >
+      {/* Background image */}
+      <div
+        className="absolute inset-0 bg-cover bg-center"
+        style={{ backgroundImage: `url(${heroBg})` }}
+      />
+      {/* Gradient overlay */}
+      <div
+        className="absolute inset-0"
+        style={{ background: "var(--gradient-hero)" }}
+      />
+
+      {/* Content */}
+      <div className="relative z-10 container mx-auto px-6 text-center">
+        <div className="animate-fade-in">
+          <p className="section-label mb-6" style={{ color: "hsl(var(--orange-light))" }}>
+            Premium Real Estate · Since 2008
+          </p>
+        </div>
+
+        <h1
+          className="display-heading animate-fade-up mx-auto max-w-4xl text-5xl sm:text-6xl lg:text-7xl xl:text-8xl mb-8"
+          style={{
+            color: "hsl(0 0% 100%)",
+            animationDelay: "0.2s",
+            opacity: 0,
+          }}
+        >
+          Find Your{" "}
+          <span style={{ color: "hsl(var(--orange))" }}>Sanctuary</span>
+          {" "}with Yuga Realtors
+        </h1>
+
+        <p
+          className="animate-fade-up mx-auto max-w-2xl text-lg leading-relaxed mb-12"
+          style={{
+            color: "hsl(0 0% 85%)",
+            animationDelay: "0.4s",
+            opacity: 0,
+            fontFamily: "var(--font-body)",
+          }}
+        >
+          Where luxury meets legacy. We curate the finest residences, built on
+          decades of trust, unmatched expertise, and an unwavering commitment
+          to your vision of home.
+        </p>
+
+        <div
+          className="animate-fade-up flex flex-col sm:flex-row gap-4 justify-center items-center"
+          style={{ animationDelay: "0.6s", opacity: 0 }}
+        >
+          <button
+            className="btn-primary"
+            onClick={() => scrollTo("#properties")}
+          >
+            View Properties
+            <ArrowRight size={16} />
+          </button>
+          <button
+            className="btn-outline"
+            onClick={() => scrollTo("#about")}
+            style={{ borderColor: "hsl(0 0% 80%)", color: "hsl(0 0% 95%)" }}
+            onMouseEnter={(e) => {
+              (e.currentTarget as HTMLButtonElement).style.background = "hsl(0 0% 80% / 0.2)";
+            }}
+            onMouseLeave={(e) => {
+              (e.currentTarget as HTMLButtonElement).style.background = "transparent";
+            }}
+          >
+            Our Story
+          </button>
+        </div>
+
+        {/* Stats bar */}
+        <div
+          className="animate-fade-up mt-20 grid grid-cols-3 gap-8 max-w-lg mx-auto border-t pt-10"
+          style={{
+            borderColor: "hsl(0 0% 100% / 0.2)",
+            animationDelay: "0.8s",
+            opacity: 0,
+          }}
+        >
+          {[
+            { value: "500+", label: "Properties Sold" },
+            { value: "15+", label: "Years of Trust" },
+            { value: "98%", label: "Client Satisfaction" },
+          ].map((stat) => (
+            <div key={stat.label} className="text-center">
+              <div
+                className="font-display text-3xl font-bold"
+                style={{ color: "hsl(var(--orange))" }}
+              >
+                {stat.value}
+              </div>
+              <div className="text-xs tracking-widest uppercase mt-1" style={{ color: "hsl(0 0% 70%)" }}>
+                {stat.label}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Scroll indicator */}
+      <button
+        onClick={() => scrollTo("#properties")}
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce"
+        aria-label="Scroll down"
+        style={{ color: "hsl(var(--orange))" }}
+      >
+        <ChevronDown size={32} />
+      </button>
+    </section>
+  );
+}

@@ -1,9 +1,10 @@
 import { useState, useMemo } from "react";
-import { BedDouble, Bath, Maximize2, MapPin, ArrowRight, SlidersHorizontal, X, Play, LayoutGrid } from "lucide-react";
+import { BedDouble, Bath, Maximize2, MapPin, ArrowRight, SlidersHorizontal, X, Play, LayoutGrid, MessageCircle } from "lucide-react";
 import prop1 from "@/assets/property-1.jpg";
 import prop2 from "@/assets/property-2.jpg";
 import prop3 from "@/assets/property-3.jpg";
 import PropertyModal, { Property } from "@/components/PropertyModal";
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 
 const allProperties: Property[] = [
   {
@@ -17,7 +18,7 @@ const allProperties: Property[] = [
     sqft: "3,800",
     badge: "New Listing",
     badgeAccent: true,
-    status: "Available",
+    status: "Ready to Move",
     description:
       "A sky-high masterpiece in Bandra West, this 4-bedroom penthouse redefines luxury living. With panoramic Arabian Sea views, a private infinity pool, and bespoke interiors, Sky Penthouse is a rare find in Mumbai's most coveted neighbourhood.",
     amenities: ["Private Pool", "Sea View", "Concierge 24/7", "Smart Home", "Private Gym", "Valet Parking", "Wine Cellar", "Sun Deck"],
@@ -34,7 +35,7 @@ const allProperties: Property[] = [
     sqft: "5,200",
     badge: "Featured",
     badgeAccent: false,
-    status: "Available",
+    status: "Ready to Move",
     description:
       "Lush and serene, Tropical Villa is a five-bedroom estate surrounded by manicured gardens in Whitefield. Designed for families who value space and privacy, this residence seamlessly blends indoor living with outdoor grandeur.",
     amenities: ["Landscaped Garden", "Home Theatre", "Smart Home", "Private Gym", "Clubhouse Access", "EV Charging", "Solar Panels", "Rainwater Harvesting"],
@@ -51,11 +52,11 @@ const allProperties: Property[] = [
     sqft: "2,950",
     badge: "Premium",
     badgeAccent: false,
-    status: "Under Contract",
+    status: "Under Construction",
     description:
       "A premium high-rise apartment in Hyderabad's technology hub. Prestige Tower 32A offers breathtaking city skyline views and access to world-class building amenities, perfectly positioned for the modern urban professional.",
     amenities: ["City View", "Concierge 24/7", "Smart Home", "Rooftop Pool", "Co-working Space", "Valet Parking", "Wine Cellar", "Fitness Studio"],
-    yearBuilt: 2022,
+    yearBuilt: 2025,
   },
   {
     id: 4,
@@ -68,7 +69,7 @@ const allProperties: Property[] = [
     sqft: "2,200",
     badge: "Value Pick",
     badgeAccent: false,
-    status: "Available",
+    status: "Ready to Move",
     description:
       "A charming three-bedroom home tucked in a leafy pocket of Jubilee Hills. Garden Retreat offers a peaceful sanctuary without compromising on connectivity or lifestyle amenities.",
     amenities: ["Garden", "Modular Kitchen", "Power Backup", "Covered Parking", "Security", "Club Access"],
@@ -85,11 +86,11 @@ const allProperties: Property[] = [
     sqft: "6,100",
     badge: "Ultra Luxury",
     badgeAccent: true,
-    status: "Available",
+    status: "Under Construction",
     description:
       "Mumbai's most coveted new address. Marina Crest is an architectural marvel offering expansive sea-facing terraces, double-height living rooms, and butler service included.",
     amenities: ["Sea View", "Butler Service", "Private Lift", "Home Automation", "Spa & Sauna", "Infinity Pool", "Guest Suite", "Helipad Access"],
-    yearBuilt: 2024,
+    yearBuilt: 2026,
   },
   {
     id: 6,
@@ -111,7 +112,7 @@ const allProperties: Property[] = [
 ];
 
 const LOCATIONS = ["All Locations", "Mumbai", "Bangalore", "Hyderabad"];
-const STATUSES = ["All Status", "Available", "Under Contract", "Sold"];
+const STATUSES = ["All Status", "Ready to Move", "Under Construction", "Sold"];
 const BED_OPTIONS = ["Any", "2+", "3+", "4+", "5+"];
 const PRICE_RANGES = [
   { label: "Any Price", min: 0, max: Infinity },
@@ -139,6 +140,26 @@ const defaultFilters: Filters = {
   beds: "Any",
   priceRange: 0,
 };
+
+function getWhatsAppUrl(prop: Property) {
+  const msg = encodeURIComponent(
+    `Hi Yuga Realtors! I'm interested in "${prop.title}" at ${prop.location} (${prop.price}). Please share more details.`
+  );
+  return `https://wa.me/?text=${msg}`;
+}
+
+function getStatusColor(status: string) {
+  switch (status) {
+    case "Ready to Move":
+      return "hsl(142 70% 45% / 0.9)";
+    case "Under Construction":
+      return "hsl(45 95% 45% / 0.9)";
+    case "Sold":
+      return "hsl(0 72% 51% / 0.9)";
+    default:
+      return "hsl(var(--muted-foreground))";
+  }
+}
 
 export default function YugaProperties() {
   const [filters, setFilters] = useState<Filters>(defaultFilters);
@@ -367,22 +388,17 @@ export default function YugaProperties() {
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {filtered.map((prop) => (
-              <article key={prop.id} className="property-card group">
+              <article
+                key={prop.id}
+                className="property-card group cursor-pointer transition-transform duration-300 hover:scale-[1.03]"
+                onClick={() => setSelectedId(prop.id)}
+              >
                 {/* Image */}
                 <div className="relative overflow-hidden h-64">
                   <img
                     src={prop.image}
                     alt={prop.title}
-                    className="w-full h-full object-cover transition-transform duration-500"
-                    style={{ transform: "scale(1.02)" }}
-                    onMouseEnter={(e) =>
-                      ((e.currentTarget as HTMLImageElement).style.transform =
-                        "scale(1.08)")
-                    }
-                    onMouseLeave={(e) =>
-                      ((e.currentTarget as HTMLImageElement).style.transform =
-                        "scale(1.02)")
-                    }
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                   />
 
                   {/* Badge */}
@@ -400,14 +416,9 @@ export default function YugaProperties() {
 
                   {/* Status pill */}
                   <span
-                    className="absolute top-4 right-4 text-[9px] font-semibold tracking-[0.12em] uppercase px-2.5 py-1"
+                    className="absolute top-4 right-4 text-[9px] font-semibold tracking-[0.12em] uppercase px-2.5 py-1 rounded-sm"
                     style={{
-                      background:
-                        prop.status === "Available"
-                          ? "hsl(142 70% 45% / 0.9)"
-                          : prop.status === "Sold"
-                          ? "hsl(0 72% 51% / 0.9)"
-                          : "hsl(45 95% 55% / 0.9)",
+                      background: getStatusColor(prop.status),
                       color: "hsl(0 0% 100%)",
                     }}
                   >
@@ -420,7 +431,7 @@ export default function YugaProperties() {
                     style={{ background: "hsl(0 0% 0% / 0.45)" }}
                   >
                     <button
-                      onClick={() => setSelectedId(prop.id)}
+                      onClick={(e) => { e.stopPropagation(); setSelectedId(prop.id); }}
                       className="flex items-center gap-2 px-4 py-2 text-xs font-semibold tracking-wide uppercase transition-all"
                       style={{ background: "hsl(var(--orange))", color: "hsl(0 0% 100%)" }}
                     >
@@ -428,7 +439,7 @@ export default function YugaProperties() {
                       Virtual Tour
                     </button>
                     <button
-                      onClick={() => setSelectedId(prop.id)}
+                      onClick={(e) => { e.stopPropagation(); setSelectedId(prop.id); }}
                       className="flex items-center gap-2 px-4 py-2 text-xs font-semibold tracking-wide uppercase transition-all"
                       style={{
                         background: "hsl(0 0% 100%)",
@@ -500,13 +511,28 @@ export default function YugaProperties() {
                         </div>
                       ))}
                     </div>
-                    <button
-                      onClick={() => setSelectedId(prop.id)}
-                      className="flex items-center gap-1 text-xs font-semibold tracking-wide uppercase transition-all"
-                      style={{ color: "hsl(var(--orange))" }}
-                    >
-                      View <ArrowRight size={12} />
-                    </button>
+                    <div className="flex items-center gap-2">
+                      {/* WhatsApp Inquiry */}
+                      <a
+                        href={getWhatsAppUrl(prop)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-[11px] font-semibold tracking-wide uppercase transition-all hover:brightness-110"
+                        style={{ background: "hsl(142 70% 40%)", color: "hsl(0 0% 100%)" }}
+                        title="Inquire on WhatsApp"
+                      >
+                        <MessageCircle size={13} />
+                        WhatsApp
+                      </a>
+                      <button
+                        onClick={(e) => { e.stopPropagation(); setSelectedId(prop.id); }}
+                        className="flex items-center gap-1 text-xs font-semibold tracking-wide uppercase transition-all"
+                        style={{ color: "hsl(var(--orange))" }}
+                      >
+                        View <ArrowRight size={12} />
+                      </button>
+                    </div>
                   </div>
                 </div>
               </article>
@@ -525,21 +551,31 @@ export default function YugaProperties() {
         </div>
       </div>
 
-      {/* Property Detail Modal */}
-      {selectedProperty && (
-        <PropertyModal
-          property={selectedProperty}
-          onClose={() => setSelectedId(null)}
-          onPrev={() =>
-            setSelectedId(filtered[selectedIndex - 1]?.id ?? selectedId)
-          }
-          onNext={() =>
-            setSelectedId(filtered[selectedIndex + 1]?.id ?? selectedId)
-          }
-          hasPrev={selectedIndex > 0}
-          hasNext={selectedIndex < filtered.length - 1}
-        />
-      )}
+      {/* Property Detail Dialog (Shadcn/Radix) */}
+      <Dialog open={!!selectedProperty} onOpenChange={(open) => !open && setSelectedId(null)}>
+        <DialogContent className="max-w-4xl max-h-[92vh] overflow-y-auto p-0 rounded-none border-0 gap-0">
+          <DialogTitle className="sr-only">
+            {selectedProperty?.title ?? "Property Details"}
+          </DialogTitle>
+          <DialogDescription className="sr-only">
+            Detailed view of {selectedProperty?.title ?? "the selected property"}
+          </DialogDescription>
+          {selectedProperty && (
+            <PropertyModal
+              property={selectedProperty}
+              onClose={() => setSelectedId(null)}
+              onPrev={() =>
+                setSelectedId(filtered[selectedIndex - 1]?.id ?? selectedId)
+              }
+              onNext={() =>
+                setSelectedId(filtered[selectedIndex + 1]?.id ?? selectedId)
+              }
+              hasPrev={selectedIndex > 0}
+              hasNext={selectedIndex < filtered.length - 1}
+            />
+          )}
+        </DialogContent>
+      </Dialog>
     </section>
   );
 }

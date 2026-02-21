@@ -52,15 +52,7 @@ export default function PropertyModal({
   ];
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4"
-      style={{ background: "hsl(0 0% 0% / 0.75)" }}
-      onClick={(e) => e.target === e.currentTarget && onClose()}
-    >
-      <div
-        className="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-none shadow-2xl flex flex-col"
-        style={{ background: "hsl(var(--background))" }}
-      >
+      <div className="relative w-full flex flex-col">
         {/* ── Header Image ── */}
         <div className="relative h-72 flex-shrink-0 overflow-hidden">
           <img
@@ -107,20 +99,7 @@ export default function PropertyModal({
             </div>
           </div>
 
-          {/* Close */}
-          <button
-            onClick={onClose}
-            className="absolute top-4 right-4 w-9 h-9 flex items-center justify-center transition-all"
-            style={{ background: "hsl(0 0% 0% / 0.55)", color: "hsl(0 0% 100%)" }}
-            onMouseEnter={(e) =>
-              ((e.currentTarget as HTMLButtonElement).style.background = "hsl(var(--orange))")
-            }
-            onMouseLeave={(e) =>
-              ((e.currentTarget as HTMLButtonElement).style.background = "hsl(0 0% 0% / 0.55)")
-            }
-          >
-            <X size={16} />
-          </button>
+          {/* Close button removed — handled by Shadcn DialogContent */}
 
           {/* Prev / Next nav */}
           {hasPrev && (
@@ -559,6 +538,5 @@ export default function PropertyModal({
           )}
         </div>
       </div>
-    </div>
   );
 }

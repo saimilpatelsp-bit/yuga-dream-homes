@@ -1,4 +1,5 @@
 import { Instagram, Facebook, Linkedin, ArrowRight } from "lucide-react";
+import ScrollReveal from "@/components/ScrollReveal";
 
 const quickLinks = [
   { label: "Home", href: "#home" },
@@ -25,136 +26,142 @@ export default function YugaFooter() {
           style={{ borderColor: "hsl(0 0% 18%)" }}
         >
           {/* Brand */}
-          <div>
-            <div className="mb-5">
-              <span
-                className="font-display text-2xl font-bold"
-                style={{ color: "hsl(var(--orange))" }}
-              >
-                YUGA
-              </span>
-              <span
-                className="text-xs font-medium tracking-[0.3em] uppercase block"
+          <ScrollReveal>
+            <div>
+              <div className="mb-5">
+                <span
+                  className="font-display text-2xl font-bold"
+                  style={{ color: "hsl(var(--orange))" }}
+                >
+                  YUGA
+                </span>
+                <span
+                  className="text-xs font-medium tracking-[0.3em] uppercase block"
+                  style={{ color: "hsl(0 0% 55%)" }}
+                >
+                  Realtors
+                </span>
+              </div>
+              <p
+                className="text-sm leading-7 mb-8 max-w-xs"
                 style={{ color: "hsl(0 0% 55%)" }}
               >
-                Realtors
-              </span>
+                Curating extraordinary homes for extraordinary lives. Your sanctuary awaits.
+              </p>
+              <div className="flex gap-4">
+                {socials.map(({ icon: Icon, href, label }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                    className="w-10 h-10 flex items-center justify-center transition-all duration-200"
+                    style={{
+                      background: "hsl(0 0% 14%)",
+                      color: "hsl(0 0% 65%)",
+                    }}
+                    onMouseEnter={(e) => {
+                      (e.currentTarget as HTMLAnchorElement).style.background = "hsl(var(--orange))";
+                      (e.currentTarget as HTMLAnchorElement).style.color = "hsl(0 0% 100%)";
+                    }}
+                    onMouseLeave={(e) => {
+                      (e.currentTarget as HTMLAnchorElement).style.background = "hsl(0 0% 14%)";
+                      (e.currentTarget as HTMLAnchorElement).style.color = "hsl(0 0% 65%)";
+                    }}
+                  >
+                    <Icon size={16} />
+                  </a>
+                ))}
+              </div>
             </div>
-            <p
-              className="text-sm leading-7 mb-8 max-w-xs"
-              style={{ color: "hsl(0 0% 55%)" }}
-            >
-              Curating extraordinary homes for extraordinary lives. Your sanctuary awaits.
-            </p>
-            <div className="flex gap-4">
-              {socials.map(({ icon: Icon, href, label }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={label}
-                  className="w-10 h-10 flex items-center justify-center transition-all duration-200"
-                  style={{
-                    background: "hsl(0 0% 14%)",
-                    color: "hsl(0 0% 65%)",
-                  }}
-                  onMouseEnter={(e) => {
-                    (e.currentTarget as HTMLAnchorElement).style.background = "hsl(var(--orange))";
-                    (e.currentTarget as HTMLAnchorElement).style.color = "hsl(0 0% 100%)";
-                  }}
-                  onMouseLeave={(e) => {
-                    (e.currentTarget as HTMLAnchorElement).style.background = "hsl(0 0% 14%)";
-                    (e.currentTarget as HTMLAnchorElement).style.color = "hsl(0 0% 65%)";
-                  }}
-                >
-                  <Icon size={16} />
-                </a>
-              ))}
-            </div>
-          </div>
+          </ScrollReveal>
 
           {/* Quick links */}
-          <div>
-            <h4
-              className="text-xs font-semibold tracking-[0.25em] uppercase mb-6"
-              style={{ color: "hsl(0 0% 45%)" }}
-            >
-              Quick Links
-            </h4>
-            <ul className="space-y-3">
-              {quickLinks.map(({ label, href }) => (
-                <li key={label}>
-                  <button
-                    onClick={() => scrollTo(href)}
-                    className="flex items-center gap-2 text-sm transition-colors group"
-                    style={{ color: "hsl(0 0% 60%)" }}
-                    onMouseEnter={(e) =>
-                      (e.currentTarget.style.color = "hsl(var(--orange))")
-                    }
-                    onMouseLeave={(e) =>
-                      (e.currentTarget.style.color = "hsl(0 0% 60%)")
-                    }
-                  >
-                    <ArrowRight
-                      size={12}
-                      className="opacity-0 group-hover:opacity-100 transition-opacity"
-                      style={{ color: "hsl(var(--orange))" }}
-                    />
-                    {label}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <ScrollReveal delay={0.1}>
+            <div>
+              <h4
+                className="text-xs font-semibold tracking-[0.25em] uppercase mb-6"
+                style={{ color: "hsl(0 0% 45%)" }}
+              >
+                Quick Links
+              </h4>
+              <ul className="space-y-3">
+                {quickLinks.map(({ label, href }) => (
+                  <li key={label}>
+                    <button
+                      onClick={() => scrollTo(href)}
+                      className="flex items-center gap-2 text-sm transition-colors group"
+                      style={{ color: "hsl(0 0% 60%)" }}
+                      onMouseEnter={(e) =>
+                        (e.currentTarget.style.color = "hsl(var(--orange))")
+                      }
+                      onMouseLeave={(e) =>
+                        (e.currentTarget.style.color = "hsl(0 0% 60%)")
+                      }
+                    >
+                      <ArrowRight
+                        size={12}
+                        className="opacity-0 group-hover:opacity-100 transition-opacity"
+                        style={{ color: "hsl(var(--orange))" }}
+                      />
+                      {label}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </ScrollReveal>
 
           {/* Newsletter */}
-          <div>
-            <h4
-              className="text-xs font-semibold tracking-[0.25em] uppercase mb-6"
-              style={{ color: "hsl(0 0% 45%)" }}
-            >
-              Stay Updated
-            </h4>
-            <p className="text-sm mb-5" style={{ color: "hsl(0 0% 55%)" }}>
-              Get exclusive listings and market insights in your inbox.
-            </p>
-            <div className="flex">
-              <input
-                type="email"
-                placeholder="Your email address"
-                className="flex-1 bg-charcoal-light border-0 border-b-2 px-4 py-3 text-sm outline-none"
-                style={{
-                  background: "hsl(0 0% 12%)",
-                  borderColor: "hsl(0 0% 28%)",
-                  color: "hsl(0 0% 90%)",
-                }}
-                onFocus={(e) =>
-                  (e.currentTarget.style.borderColor = "hsl(var(--orange))")
-                }
-                onBlur={(e) =>
-                  (e.currentTarget.style.borderColor = "hsl(0 0% 28%)")
-                }
-              />
-              <button
-                className="px-4 py-3 transition-all"
-                style={{
-                  background: "hsl(var(--orange))",
-                  color: "hsl(0 0% 100%)",
-                }}
-                onMouseEnter={(e) =>
-                  ((e.currentTarget as HTMLButtonElement).style.background =
-                    "hsl(var(--orange-light))")
-                }
-                onMouseLeave={(e) =>
-                  ((e.currentTarget as HTMLButtonElement).style.background =
-                    "hsl(var(--orange))")
-                }
+          <ScrollReveal delay={0.2}>
+            <div>
+              <h4
+                className="text-xs font-semibold tracking-[0.25em] uppercase mb-6"
+                style={{ color: "hsl(0 0% 45%)" }}
               >
-                <ArrowRight size={16} />
-              </button>
+                Stay Updated
+              </h4>
+              <p className="text-sm mb-5" style={{ color: "hsl(0 0% 55%)" }}>
+                Get exclusive listings and market insights in your inbox.
+              </p>
+              <div className="flex">
+                <input
+                  type="email"
+                  placeholder="Your email address"
+                  className="flex-1 bg-charcoal-light border-0 border-b-2 px-4 py-3 text-sm outline-none"
+                  style={{
+                    background: "hsl(0 0% 12%)",
+                    borderColor: "hsl(0 0% 28%)",
+                    color: "hsl(0 0% 90%)",
+                  }}
+                  onFocus={(e) =>
+                    (e.currentTarget.style.borderColor = "hsl(var(--orange))")
+                  }
+                  onBlur={(e) =>
+                    (e.currentTarget.style.borderColor = "hsl(0 0% 28%)")
+                  }
+                />
+                <button
+                  className="px-4 py-3 transition-all"
+                  style={{
+                    background: "hsl(var(--orange))",
+                    color: "hsl(0 0% 100%)",
+                  }}
+                  onMouseEnter={(e) =>
+                    ((e.currentTarget as HTMLButtonElement).style.background =
+                      "hsl(var(--orange-light))")
+                  }
+                  onMouseLeave={(e) =>
+                    ((e.currentTarget as HTMLButtonElement).style.background =
+                      "hsl(var(--orange))")
+                  }
+                >
+                  <ArrowRight size={16} />
+                </button>
+              </div>
             </div>
-          </div>
+          </ScrollReveal>
         </div>
 
         {/* Bottom bar */}

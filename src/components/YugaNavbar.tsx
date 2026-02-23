@@ -1,5 +1,11 @@
 import { useState, useEffect } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu } from "lucide-react";
+import {
+  Sheet,
+  SheetContent,
+  SheetTrigger,
+  SheetTitle,
+} from "@/components/ui/sheet";
 
 const navLinks = [
   { label: "Home", href: "#home" },
@@ -10,7 +16,7 @@ const navLinks = [
 
 export default function YugaNavbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [sheetOpen, setSheetOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 60);
@@ -19,7 +25,7 @@ export default function YugaNavbar() {
   }, []);
 
   const handleNav = (href: string) => {
-    setMenuOpen(false);
+    setSheetOpen(false);
     const el = document.querySelector(href);
     if (el) el.scrollIntoView({ behavior: "smooth" });
   };
@@ -27,10 +33,18 @@ export default function YugaNavbar() {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled
-          ? "bg-charcoal shadow-lg py-3"
-          : "bg-transparent py-5"
+        scrolled ? "py-3" : "py-5"
       }`}
+      style={{
+        background: scrolled
+          ? "hsl(0 0% 8% / 0.72)"
+          : "hsl(0 0% 0% / 0.15)",
+        backdropFilter: "blur(16px) saturate(180%)",
+        WebkitBackdropFilter: "blur(16px) saturate(180%)",
+        borderBottom: scrolled
+          ? "1px solid hsl(0 0% 100% / 0.08)"
+          : "1px solid transparent",
+      }}
     >
       <div className="container mx-auto flex items-center justify-between px-6">
         {/* Logo */}
@@ -71,48 +85,83 @@ export default function YugaNavbar() {
           </button>
         </nav>
 
-        {/* Mobile hamburger */}
-        <button
-          className="md:hidden p-2 focus:outline-none"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Toggle menu"
-          style={{ color: "hsl(0 0% 95%)" }}
-        >
-          {menuOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
-      </div>
+        {/* Mobile Sheet menu */}
+        <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
+          <SheetTrigger asChild>
+            <button
+              className="md:hidden p-2 focus:outline-none"
+              aria-label="Toggle menu"
+              style={{ color: "hsl(0 0% 95%)" }}
+            >
+              <Menu size={24} />
+            </button>
+          </SheetTrigger>
+          <SheetContent
+            side="right"
+            className="w-[300px] border-l-0 p-0"
+            style={{
+              background: "hsl(0 0% 8% / 0.92)",
+              backdropFilter: "blur(24px) saturate(180%)",
+              WebkitBackdropFilter: "blur(24px) saturate(180%)",
+            }}
+          >
+            <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
+            <div className="flex flex-col h-full pt-16 px-8">
+              <div className="mb-10">
+                <span
+                  className="font-display text-2xl font-bold"
+                  style={{ color: "hsl(var(--orange))" }}
+                >
+                  YUGA
+                </span>
+                <span
+                  className="text-[10px] font-medium tracking-[0.3em] uppercase block"
+                  style={{ color: "hsl(0 0% 55%)" }}
+                >
+                  Realtors
+                </span>
+              </div>
 
-      {/* Mobile menu */}
-      {menuOpen && (
-        <div className="md:hidden bg-charcoal border-t border-charcoal-soft">
-          <nav className="flex flex-col py-4">
-            {navLinks.map((link) => (
-              <button
-                key={link.label}
-                onClick={() => handleNav(link.href)}
-                className="px-8 py-3 text-left text-sm font-medium tracking-wide text-left transition-colors"
-                style={{ color: "hsl(0 0% 90%)" }}
-                onMouseEnter={(e) =>
-                  (e.currentTarget.style.color = "hsl(var(--orange))")
-                }
-                onMouseLeave={(e) =>
-                  (e.currentTarget.style.color = "hsl(0 0% 90%)")
-                }
-              >
-                {link.label}
-              </button>
-            ))}
-            <div className="px-8 pt-3">
-              <button
-                onClick={() => handleNav("#contact")}
-                className="btn-primary w-full justify-center text-xs py-3"
-              >
-                Get in Touch
-              </button>
+              <nav className="flex flex-col gap-1">
+                {navLinks.map((link) => (
+                  <button
+                    key={link.label}
+                    onClick={() => handleNav(link.href)}
+                    className="py-4 text-left text-sm font-medium tracking-wide transition-colors border-b"
+                    style={{
+                      color: "hsl(0 0% 85%)",
+                      borderColor: "hsl(0 0% 100% / 0.06)",
+                    }}
+                    onMouseEnter={(e) =>
+                      (e.currentTarget.style.color = "hsl(var(--orange))")
+                    }
+                    onMouseLeave={(e) =>
+                      (e.currentTarget.style.color = "hsl(0 0% 85%)")
+                    }
+                  >
+                    {link.label}
+                  </button>
+                ))}
+              </nav>
+
+              <div className="mt-8">
+                <button
+                  onClick={() => handleNav("#contact")}
+                  className="btn-primary w-full justify-center text-xs py-3"
+                >
+                  Get in Touch
+                </button>
+              </div>
+
+              <div className="mt-auto pb-8">
+                <p className="text-[10px]" style={{ color: "hsl(0 0% 35%)" }}>
+                  © {new Date().getFullYear()} Yuga Realtors
+                </p>
+              </div>
             </div>
-          </nav>
-        </div>
-      )}
+          </SheetContent>
+        </Sheet>
+      </div>
     </header>
   );
 }

@@ -584,6 +584,57 @@ export default function YugaContact() {
             </div>
           </div>
         </div>
+
+        {/* Google Maps Embed Placeholder */}
+        <div className="mt-20">
+          <div className="text-center mb-8">
+            <p className="section-label mb-2" style={{ color: "hsl(var(--orange))" }}>
+              Find Us
+            </p>
+            <h3
+              className="display-heading text-2xl"
+              style={{ color: "hsl(0 0% 90%)" }}
+            >
+              Our Office Location
+            </h3>
+          </div>
+          <div
+            className="w-full h-[400px] relative overflow-hidden"
+            style={{
+              background: "hsl(0 0% 10%)",
+              border: "1px solid hsl(0 0% 18%)",
+            }}
+          >
+            <iframe
+              title="Yuga Realtors Office Location"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3771.5!2d72.86!3d19.06!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTnCsDAzJzM2LjAiTiA3MsKwNTEnMzYuMCJF!5e0!3m2!1sen!2sin!4v1700000000000"
+              width="100%"
+              height="100%"
+              style={{ border: 0, filter: "grayscale(0.8) contrast(1.1) brightness(0.8)" }}
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+            {/* Overlay pin label */}
+            <div
+              className="absolute bottom-6 left-6 px-5 py-3 flex items-center gap-3 shadow-lg"
+              style={{ background: "hsl(var(--charcoal))", border: "1px solid hsl(0 0% 18%)" }}
+            >
+              <div
+                className="w-3 h-3 rounded-full animate-pulse"
+                style={{ background: "hsl(var(--orange))" }}
+              />
+              <div>
+                <p className="text-xs font-semibold" style={{ color: "hsl(0 0% 90%)" }}>
+                  Yuga Realtors HQ
+                </p>
+                <p className="text-[10px]" style={{ color: "hsl(0 0% 55%)" }}>
+                  One BKC, Bandra Kurla Complex, Mumbai
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

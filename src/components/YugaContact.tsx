@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { MapPin, Phone, Mail, Send, CheckCircle, Loader2, Webhook, ChevronDown, ChevronUp } from "lucide-react";
+import ScrollReveal from "@/components/ScrollReveal";
 
 const contactDetails = [
   {
@@ -144,23 +145,25 @@ export default function YugaContact() {
     >
       <div className="container mx-auto px-6">
         {/* Header */}
-        <div className="mb-16 text-center">
-          <p className="section-label mb-4">Let's Connect</p>
-          <h2
-            className="display-heading text-4xl lg:text-5xl mb-4"
-            style={{ color: "hsl(0 0% 100%)" }}
-          >
-            Get in Touch
-          </h2>
-          <div className="orange-divider mx-auto mb-6" />
-          <p
-            className="max-w-md mx-auto text-sm leading-relaxed"
-            style={{ color: "hsl(0 0% 65%)" }}
-          >
-            Ready to find your sanctuary? Our advisors are here to guide you
-            every step of the way.
-          </p>
-        </div>
+        <ScrollReveal>
+          <div className="mb-16 text-center">
+            <p className="section-label mb-4">Let's Connect</p>
+            <h2
+              className="display-heading text-4xl lg:text-5xl mb-4"
+              style={{ color: "hsl(0 0% 100%)" }}
+            >
+              Get in Touch
+            </h2>
+            <div className="orange-divider mx-auto mb-6" />
+            <p
+              className="max-w-md mx-auto text-sm leading-relaxed"
+              style={{ color: "hsl(0 0% 65%)" }}
+            >
+              Ready to find your sanctuary? Our advisors are here to guide you
+              every step of the way.
+            </p>
+          </div>
+        </ScrollReveal>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 items-start">
           {/* ── Form Panel ── */}
@@ -265,60 +268,53 @@ export default function YugaContact() {
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-8" noValidate>
+              <form onSubmit={handleSubmit} className="space-y-10" noValidate>
                 {/* Row 1 */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
-                  <div>
-                    <label
-                      className="block text-xs font-semibold tracking-widest uppercase mb-3"
-                      style={{ color: "hsl(0 0% 60%)" }}
-                    >
-                      Full Name *
-                    </label>
+                  {/* Name — floating label */}
+                  <div className="relative pt-5">
                     <input
                       name="name"
                       value={form.name}
                       onChange={handleChange}
                       required
-                      placeholder="Arjun Sharma"
                       maxLength={100}
-                      className="form-input"
+                      placeholder=" "
+                      className="floating-input peer"
                       style={{
                         borderColor: errors.name
                           ? "hsl(0 72% 51%)"
-                          : "hsl(0 0% 35%)",
+                          : "hsl(0 0% 25%)",
                         color: "hsl(0 0% 95%)",
                       }}
                     />
+                    <label className="floating-label">Full Name *</label>
                     {errors.name && (
                       <p className="mt-1.5 text-[11px]" style={{ color: "hsl(0 72% 51%)" }}>
                         {errors.name}
                       </p>
                     )}
                   </div>
-                  <div>
-                    <label
-                      className="block text-xs font-semibold tracking-widest uppercase mb-3"
-                      style={{ color: "hsl(0 0% 60%)" }}
-                    >
-                      Email Address *
-                    </label>
+
+                  {/* Email — floating label */}
+                  <div className="relative pt-5">
                     <input
                       name="email"
                       type="email"
                       value={form.email}
                       onChange={handleChange}
                       required
-                      placeholder="arjun@email.com"
                       maxLength={255}
-                      className="form-input"
+                      placeholder=" "
+                      className="floating-input peer"
                       style={{
                         borderColor: errors.email
                           ? "hsl(0 72% 51%)"
-                          : "hsl(0 0% 35%)",
+                          : "hsl(0 0% 25%)",
                         color: "hsl(0 0% 95%)",
                       }}
                     />
+                    <label className="floating-label">Email Address *</label>
                     {errors.email && (
                       <p className="mt-1.5 text-[11px]" style={{ color: "hsl(0 72% 51%)" }}>
                         {errors.email}
@@ -329,51 +325,43 @@ export default function YugaContact() {
 
                 {/* Row 2 */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
-                  <div>
-                    <label
-                      className="block text-xs font-semibold tracking-widest uppercase mb-3"
-                      style={{ color: "hsl(0 0% 60%)" }}
-                    >
-                      Phone Number
-                    </label>
+                  {/* Phone — floating label */}
+                  <div className="relative pt-5">
                     <input
                       name="phone"
                       type="tel"
                       value={form.phone}
                       onChange={handleChange}
-                      placeholder="+91 98765 43210"
                       maxLength={15}
-                      className="form-input"
+                      placeholder=" "
+                      className="floating-input peer"
                       style={{
                         borderColor: errors.phone
                           ? "hsl(0 72% 51%)"
-                          : "hsl(0 0% 35%)",
+                          : "hsl(0 0% 25%)",
                         color: "hsl(0 0% 95%)",
                       }}
                     />
+                    <label className="floating-label">Phone Number</label>
                     {errors.phone && (
                       <p className="mt-1.5 text-[11px]" style={{ color: "hsl(0 72% 51%)" }}>
                         {errors.phone}
                       </p>
                     )}
                   </div>
-                  <div>
-                    <label
-                      className="block text-xs font-semibold tracking-widest uppercase mb-3"
-                      style={{ color: "hsl(0 0% 60%)" }}
-                    >
-                      I'm Interested In
-                    </label>
+
+                  {/* Interest — select with label */}
+                  <div className="relative pt-5">
                     <select
                       name="interest"
                       value={form.interest}
                       onChange={handleChange}
-                      className="form-input appearance-none cursor-pointer"
+                      className="floating-input appearance-none cursor-pointer peer"
                       style={{
-                        borderColor: "hsl(0 0% 35%)",
+                        borderColor: "hsl(0 0% 25%)",
                         color: form.interest
                           ? "hsl(0 0% 95%)"
-                          : "hsl(0 0% 55%)",
+                          : "hsl(0 0% 45%)",
                         background: "transparent",
                       }}
                     >
@@ -390,17 +378,12 @@ export default function YugaContact() {
                         </option>
                       ))}
                     </select>
+                    <label className="floating-label">I'm Interested In</label>
                   </div>
                 </div>
 
-                {/* Message */}
-                <div>
-                  <label
-                    className="block text-xs font-semibold tracking-widest uppercase mb-3"
-                    style={{ color: "hsl(0 0% 60%)" }}
-                  >
-                    Your Message *
-                  </label>
+                {/* Message — floating label */}
+                <div className="relative pt-5">
                   <textarea
                     name="message"
                     value={form.message}
@@ -408,15 +391,16 @@ export default function YugaContact() {
                     required
                     rows={4}
                     maxLength={1000}
-                    placeholder="Tell us about your dream property..."
-                    className="form-input resize-none"
+                    placeholder=" "
+                    className="floating-input resize-none peer"
                     style={{
                       borderColor: errors.message
                         ? "hsl(0 72% 51%)"
-                        : "hsl(0 0% 35%)",
+                        : "hsl(0 0% 25%)",
                       color: "hsl(0 0% 95%)",
                     }}
                   />
+                  <label className="floating-label">Your Message *</label>
                   <div className="flex items-start justify-between mt-1">
                     {errors.message ? (
                       <p className="text-[11px]" style={{ color: "hsl(0 72% 51%)" }}>

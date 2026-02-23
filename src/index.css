@@ -188,6 +188,28 @@
     border-color: hsl(var(--orange));
   }
 
+  /* Floating-label input */
+  .floating-input {
+    @apply w-full border-0 border-b-2 bg-transparent px-0 py-3 text-sm outline-none transition-all duration-300;
+    border-color: hsl(0 0% 25%);
+    color: hsl(0 0% 95%);
+  }
+  .floating-input:focus {
+    border-color: hsl(var(--orange));
+    box-shadow: 0 2px 8px -2px hsl(var(--orange) / 0.25);
+  }
+  .floating-label {
+    @apply absolute left-0 text-xs font-semibold tracking-[0.15em] uppercase pointer-events-none transition-all duration-300;
+    top: 28px;
+    color: hsl(0 0% 50%);
+  }
+  .floating-input:focus ~ .floating-label,
+  .floating-input:not(:placeholder-shown) ~ .floating-label {
+    top: 0;
+    font-size: 10px;
+    color: hsl(var(--orange));
+  }
+
   /* Orange divider */
   .orange-divider {
     @apply h-1 w-12;

@@ -11,12 +11,12 @@ const contactDetails = [
   {
     icon: Phone,
     label: "Phone",
-    value: "+91 98200 56789",
+    value: "+91 97376 63396",
   },
   {
     icon: Mail,
     label: "Email",
-    value: "hello@yugarealtors.in",
+    value: "devannshbhatt@yugarealtors.com",
   },
 ];
 
@@ -572,7 +572,7 @@ export default function YugaContact() {
           >
             <iframe
               title="Yuga Realtors Office Location"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3771.5!2d72.86!3d19.06!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTnCsDAzJzM2LjAiTiA3MsKwNTEnMzYuMCJF!5e0!3m2!1sen!2sin!4v1700000000000"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3684.5!2d72.9273!3d22.5527!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395e4e743e5a0b0d%3A0x7f6e1db26aa0a3f0!2sVallabh%20Vidyanagar%2C%20Anand%2C%20Gujarat%20388120!5e0!3m2!1sen!2sin!4v1700000000000"
               width="100%"
               height="100%"
               style={{ border: 0, filter: "grayscale(0.8) contrast(1.1) brightness(0.8)" }}

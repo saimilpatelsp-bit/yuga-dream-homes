@@ -3,10 +3,10 @@ import aboutImg from "@/assets/about-us.jpg";
 import ScrollReveal from "@/components/ScrollReveal";
 
 const pillars = [
-  "15+ years shaping premium real estate in India",
-  "Exclusive access to off-market luxury listings",
-  "Dedicated concierge service from search to keys",
-  "Transparent pricing with no hidden commissions",
+  "10+ years shaping premium real estate in Gujarat",
+  "Trusted by homeowners & investors across Anand & Ahmedabad",
+  "Transparent, data-driven guidance at every step",
+  "From first apartments to high-yield commercial investments",
 ];
 
 export default function YugaAbout() {
@@ -35,7 +35,7 @@ export default function YugaAbout() {
                   className="font-display text-5xl font-bold"
                   style={{ color: "hsl(var(--orange))" }}
                 >
-                  15+
+                  10+
                 </div>
                 <div
                   className="text-xs tracking-[0.2em] uppercase mt-1"
@@ -55,26 +55,21 @@ export default function YugaAbout() {
                 className="display-heading text-4xl lg:text-5xl mb-4"
                 style={{ color: "hsl(var(--charcoal))" }}
               >
-                The Yuga Legacy
+                The Yuga Standard of Excellence
               </h2>
               <div className="orange-divider mb-8" />
 
               <p
-                className="text-base leading-8 mb-6"
-                style={{ color: "hsl(var(--muted-foreground))" }}
-              >
-                Founded in 2008, Yuga Realtors was born from a singular belief —
-                that every client deserves a home that reflects who they truly
-                are. We don't simply sell properties; we architect life's most
-                defining chapter.
-              </p>
-              <p
                 className="text-base leading-8 mb-10"
                 style={{ color: "hsl(var(--muted-foreground))" }}
               >
-                Our team of seasoned advisors combines deep market intelligence
-                with a passion for design, delivering an experience that is
-                seamless, personal, and exceptional at every step.
+                At Yuga Realtors, we believe a property is more than just a
+                transaction—it's a milestone. Based in the heart of Anand and
+                Ahmedabad, Gujarat, we have spent over a decade bridging the gap
+                between visionary developers and discerning homeowners. Whether
+                you are looking for your first apartment or a high-yield
+                commercial investment, our team provides transparent, data-driven
+                guidance every step of the way.
               </p>
 
               <ul className="space-y-4 mb-12">

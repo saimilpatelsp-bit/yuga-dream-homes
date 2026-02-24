@@ -6,7 +6,7 @@ const contactDetails = [
   {
     icon: MapPin,
     label: "Address",
-    value: "12th Floor, One BKC, Bandra Kurla Complex, Mumbai – 400051",
+    value: "VeerKunj, Near Shanta Ba Park, Nana Bazaar, Vallabh Vidhyanagar. Anand. Gujarat. 388120",
   },
   {
     icon: Phone,
@@ -22,27 +22,28 @@ const contactDetails = [
 
 interface FormData {
   name: string;
-  email: string;
-  phone: string;
-  message: string;
+  whatsapp: string;
   interest: string;
+  visitDate: string;
+  visitTime: string;
 }
 
 const INTERESTS = [
-  "Buying a Property",
-  "Selling a Property",
-  "Rental Enquiry",
-  "Investment Advice",
+  "Luxury Villa",
+  "Apartment / Flat",
+  "Commercial Space",
+  "Plot / Land",
+  "Investment Property",
   "General Enquiry",
 ];
 
 export default function YugaContact() {
   const [form, setForm] = useState<FormData>({
     name: "",
-    email: "",
-    phone: "",
-    message: "",
+    whatsapp: "",
     interest: "",
+    visitDate: "",
+    visitTime: "",
   });
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -56,12 +57,10 @@ export default function YugaContact() {
     const newErrors: Partial<FormData> = {};
     if (!form.name.trim() || form.name.trim().length < 2)
       newErrors.name = "Please enter your full name.";
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email))
-      newErrors.email = "Please enter a valid email address.";
-    if (form.phone && !/^[+\d\s\-()]{7,15}$/.test(form.phone))
-      newErrors.phone = "Please enter a valid phone number.";
-    if (!form.message.trim() || form.message.trim().length < 10)
-      newErrors.message = "Message must be at least 10 characters.";
+    if (!form.whatsapp || !/^[+\d\s\-()]{7,15}$/.test(form.whatsapp))
+      newErrors.whatsapp = "Please enter a valid WhatsApp number.";
+    if (!form.interest)
+      newErrors.interest = "Please select a property interest.";
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
@@ -78,11 +77,11 @@ export default function YugaContact() {
     }
   };
 
-  const simulateAutoResponder = async (email: string) => {
+  const simulateAutoResponder = async () => {
     // Simulated auto-responder delay
     await new Promise((r) => setTimeout(r, 800));
     setAutoResponderSent(true);
-    console.log(`[Auto-Responder] Confirmation email sent to ${email}`);
+    console.log(`[Auto-Responder] Callback request received for ${form.name}`);
   };
 
   const syncToCRM = async (data: FormData) => {
@@ -98,10 +97,10 @@ export default function YugaContact() {
         body: JSON.stringify({
           contact: {
             name: data.name,
-            email: data.email,
-            phone: data.phone,
+            whatsapp: data.whatsapp,
             interest: data.interest,
-            message: data.message,
+            visitDate: data.visitDate,
+            visitTime: data.visitTime,
           },
           source: "Yuga Realtors Website",
           timestamp: new Date().toISOString(),
@@ -121,7 +120,7 @@ export default function YugaContact() {
 
     // Run auto-responder + CRM sync in parallel
     await Promise.all([
-      simulateAutoResponder(form.email),
+      simulateAutoResponder(),
       syncToCRM(form),
     ]);
 
@@ -133,7 +132,7 @@ export default function YugaContact() {
     setSubmitted(false);
     setAutoResponderSent(false);
     setCrmSynced(false);
-    setForm({ name: "", email: "", phone: "", message: "", interest: "" });
+    setForm({ name: "", whatsapp: "", interest: "", visitDate: "", visitTime: "" });
     setErrors({});
   };
 
@@ -152,15 +151,14 @@ export default function YugaContact() {
               className="display-heading text-4xl lg:text-5xl mb-4"
               style={{ color: "hsl(0 0% 100%)" }}
             >
-              Get in Touch
+              Request a Callback from our Experts.
             </h2>
             <div className="orange-divider mx-auto mb-6" />
             <p
               className="max-w-md mx-auto text-sm leading-relaxed"
               style={{ color: "hsl(0 0% 65%)" }}
             >
-              Ready to find your sanctuary? Our advisors are here to guide you
-              every step of the way.
+              Share your details and our team will get back to you within 24 hours.
             </p>
           </div>
         </ScrollReveal>
@@ -186,7 +184,7 @@ export default function YugaContact() {
                   Message Received!
                 </h3>
                 <p style={{ color: "hsl(0 0% 65%)" }} className="text-sm mb-8 max-w-sm">
-                  Our team will reach out to you within 24 hours. Thank you for
+                  Our team will call you back shortly. Thank you for
                   your interest in Yuga Realtors.
                 </p>
 
@@ -202,13 +200,13 @@ export default function YugaContact() {
                         className="text-xs font-semibold"
                         style={{ color: "hsl(0 0% 85%)" }}
                       >
-                        Auto-Responder Email
+                        Callback Confirmation
                       </p>
                       <p
                         className="text-[11px]"
                         style={{ color: "hsl(0 0% 55%)" }}
                       >
-                        Sent to {form.email}
+                        Request received for {form.name}
                       </p>
                     </div>
                     <span
@@ -271,7 +269,7 @@ export default function YugaContact() {
               <form onSubmit={handleSubmit} className="space-y-10" noValidate>
                 {/* Row 1 */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
-                  {/* Name — floating label */}
+                  {/* Full Name */}
                   <div className="relative pt-5">
                     <input
                       name="name"
@@ -296,28 +294,28 @@ export default function YugaContact() {
                     )}
                   </div>
 
-                  {/* Email — floating label */}
+                  {/* WhatsApp Number */}
                   <div className="relative pt-5">
                     <input
-                      name="email"
-                      type="email"
-                      value={form.email}
+                      name="whatsapp"
+                      type="tel"
+                      value={form.whatsapp}
                       onChange={handleChange}
                       required
-                      maxLength={255}
+                      maxLength={15}
                       placeholder=" "
                       className="floating-input peer"
                       style={{
-                        borderColor: errors.email
+                        borderColor: errors.whatsapp
                           ? "hsl(0 72% 51%)"
                           : "hsl(0 0% 25%)",
                         color: "hsl(0 0% 95%)",
                       }}
                     />
-                    <label className="floating-label">Email Address *</label>
-                    {errors.email && (
+                    <label className="floating-label">WhatsApp Number *</label>
+                    {errors.whatsapp && (
                       <p className="mt-1.5 text-[11px]" style={{ color: "hsl(0 72% 51%)" }}>
-                        {errors.email}
+                        {errors.whatsapp}
                       </p>
                     )}
                   </div>
@@ -325,32 +323,7 @@ export default function YugaContact() {
 
                 {/* Row 2 */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
-                  {/* Phone — floating label */}
-                  <div className="relative pt-5">
-                    <input
-                      name="phone"
-                      type="tel"
-                      value={form.phone}
-                      onChange={handleChange}
-                      maxLength={15}
-                      placeholder=" "
-                      className="floating-input peer"
-                      style={{
-                        borderColor: errors.phone
-                          ? "hsl(0 72% 51%)"
-                          : "hsl(0 0% 25%)",
-                        color: "hsl(0 0% 95%)",
-                      }}
-                    />
-                    <label className="floating-label">Phone Number</label>
-                    {errors.phone && (
-                      <p className="mt-1.5 text-[11px]" style={{ color: "hsl(0 72% 51%)" }}>
-                        {errors.phone}
-                      </p>
-                    )}
-                  </div>
-
-                  {/* Interest — select with label */}
+                  {/* Property Interest — dropdown */}
                   <div className="relative pt-5">
                     <select
                       name="interest"
@@ -358,7 +331,9 @@ export default function YugaContact() {
                       onChange={handleChange}
                       className="floating-input appearance-none cursor-pointer peer"
                       style={{
-                        borderColor: "hsl(0 0% 25%)",
+                        borderColor: errors.interest
+                          ? "hsl(0 72% 51%)"
+                          : "hsl(0 0% 25%)",
                         color: form.interest
                           ? "hsl(0 0% 95%)"
                           : "hsl(0 0% 45%)",
@@ -366,7 +341,7 @@ export default function YugaContact() {
                       }}
                     >
                       <option value="" style={{ background: "hsl(var(--charcoal-light))" }}>
-                        Select an interest…
+                        Select property type…
                       </option>
                       {INTERESTS.map((interest) => (
                         <option
@@ -378,43 +353,49 @@ export default function YugaContact() {
                         </option>
                       ))}
                     </select>
-                    <label className="floating-label">I'm Interested In</label>
+                    <label className="floating-label">Property Interest *</label>
+                    {errors.interest && (
+                      <p className="mt-1.5 text-[11px]" style={{ color: "hsl(0 72% 51%)" }}>
+                        {errors.interest}
+                      </p>
+                    )}
+                  </div>
+
+                  {/* Preferred Visit Date */}
+                  <div className="relative pt-5">
+                    <input
+                      name="visitDate"
+                      type="date"
+                      value={form.visitDate}
+                      onChange={handleChange}
+                      placeholder=" "
+                      className="floating-input peer"
+                      style={{
+                        borderColor: "hsl(0 0% 25%)",
+                        color: form.visitDate ? "hsl(0 0% 95%)" : "hsl(0 0% 45%)",
+                      }}
+                    />
+                    <label className="floating-label">Preferred Visit Date</label>
                   </div>
                 </div>
 
-                {/* Message — floating label */}
-                <div className="relative pt-5">
-                  <textarea
-                    name="message"
-                    value={form.message}
-                    onChange={handleChange}
-                    required
-                    rows={4}
-                    maxLength={1000}
-                    placeholder=" "
-                    className="floating-input resize-none peer"
-                    style={{
-                      borderColor: errors.message
-                        ? "hsl(0 72% 51%)"
-                        : "hsl(0 0% 25%)",
-                      color: "hsl(0 0% 95%)",
-                    }}
-                  />
-                  <label className="floating-label">Your Message *</label>
-                  <div className="flex items-start justify-between mt-1">
-                    {errors.message ? (
-                      <p className="text-[11px]" style={{ color: "hsl(0 72% 51%)" }}>
-                        {errors.message}
-                      </p>
-                    ) : (
-                      <span />
-                    )}
-                    <span
-                      className="text-[10px] ml-auto"
-                      style={{ color: "hsl(0 0% 45%)" }}
-                    >
-                      {form.message.length}/1000
-                    </span>
+                {/* Row 3 */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                  {/* Preferred Visit Time */}
+                  <div className="relative pt-5">
+                    <input
+                      name="visitTime"
+                      type="time"
+                      value={form.visitTime}
+                      onChange={handleChange}
+                      placeholder=" "
+                      className="floating-input peer"
+                      style={{
+                        borderColor: "hsl(0 0% 25%)",
+                        color: form.visitTime ? "hsl(0 0% 95%)" : "hsl(0 0% 45%)",
+                      }}
+                    />
+                    <label className="floating-label">Preferred Visit Time</label>
                   </div>
                 </div>
 
@@ -427,17 +408,17 @@ export default function YugaContact() {
                     {submitting ? (
                       <>
                         <Loader2 size={15} className="animate-spin" />
-                        Sending…
+                        Submitting…
                       </>
                     ) : (
                       <>
                         <Send size={15} />
-                        Send Message
+                        Request Callback
                       </>
                     )}
                   </button>
                   <p className="text-[11px] leading-relaxed self-center" style={{ color: "hsl(0 0% 45%)" }}>
-                    You'll receive an auto-confirmation email within minutes.
+                    Our experts will call you back within 24 hours.
                   </p>
                 </div>
               </form>
@@ -613,7 +594,7 @@ export default function YugaContact() {
                   Yuga Realtors HQ
                 </p>
                 <p className="text-[10px]" style={{ color: "hsl(0 0% 55%)" }}>
-                  One BKC, Bandra Kurla Complex, Mumbai
+                  VeerKunj, Vallabh Vidhyanagar, Anand
                 </p>
               </div>
             </div>

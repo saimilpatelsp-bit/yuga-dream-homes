@@ -43,10 +43,16 @@ export default function YugaFooter() {
                 </span>
               </div>
               <p
-                className="text-sm leading-7 mb-8 max-w-xs"
+                className="text-sm leading-7 mb-3 max-w-xs"
                 style={{ color: "hsl(0 0% 55%)" }}
               >
-                Curating extraordinary homes for extraordinary lives. Your sanctuary awaits.
+                VeerKunj, Near Shanta Ba Park, Nana Bazaar, Vallabh Vidhyanagar. Anand. Gujarat. 388120
+              </p>
+              <p
+                className="text-xs leading-6 mb-8 max-w-xs"
+                style={{ color: "hsl(0 0% 45%)" }}
+              >
+                Follow our journey for the latest property updates in Anand And Ahmedabad.
               </p>
               <div className="flex gap-4">
                 {socials.map(({ icon: Icon, href, label }) => (

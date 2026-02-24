@@ -25,8 +25,8 @@ export default function YugaHero() {
       {/* Content */}
       <div className="relative z-10 container mx-auto px-6 text-center">
         <div className="animate-fade-in">
-          <p className="section-label mb-6" style={{ color: "hsl(var(--orange-light))" }}>
-            Premium Real Estate · Since 2008
+         <p className="section-label mb-6" style={{ color: "hsl(var(--orange-light))" }}>
+            Luxury Real Estate · Anand & Ahmedabad
           </p>
         </div>
 
@@ -38,9 +38,9 @@ export default function YugaHero() {
             opacity: 0,
           }}
         >
-          Find Your{" "}
-          <span style={{ color: "hsl(var(--orange))" }}>Sanctuary</span>
-          {" "}with Yuga Realtors
+          Crafting{" "}
+          <span style={{ color: "hsl(var(--orange))" }}>Legacies</span>
+          , One Home at a Time.
         </h1>
 
         <p
@@ -52,9 +52,9 @@ export default function YugaHero() {
             fontFamily: "var(--font-body)",
           }}
         >
-          Where luxury meets legacy. We curate the finest residences, built on
-          decades of trust, unmatched expertise, and an unwavering commitment
-          to your vision of home.
+          Experience the pinnacle of real estate in Anand & Ahmedabad. From
+          luxury villas to strategic commercial spaces, Yuga Realtors brings
+          10+ years of local expertise to help you invest in your future.
         </p>
 
         <div
@@ -65,7 +65,7 @@ export default function YugaHero() {
             className="btn-primary"
             onClick={() => scrollTo("#properties")}
           >
-            View Properties
+            Explore Properties
             <ArrowRight size={16} />
           </button>
           <button
@@ -79,7 +79,7 @@ export default function YugaHero() {
               (e.currentTarget as HTMLButtonElement).style.background = "transparent";
             }}
           >
-            Our Story
+            Schedule a Consultation
           </button>
         </div>
 

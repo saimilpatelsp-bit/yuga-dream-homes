@@ -1,10 +1,14 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, lazy, Suspense } from "react";
 import { BedDouble, Bath, Maximize2, MapPin, ArrowRight, SlidersHorizontal, X, Play, LayoutGrid, MessageCircle } from "lucide-react";
 import prop1 from "@/assets/property-1.jpg";
 import prop2 from "@/assets/property-2.jpg";
 import prop3 from "@/assets/property-3.jpg";
-import PropertyModal, { Property } from "@/components/PropertyModal";
+import { type Property } from "@/components/PropertyModal";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import OptimizedImage from "@/components/OptimizedImage";
+
+// Lazy-load the heavy modal component
+const PropertyModal = lazy(() => import("@/components/PropertyModal"));
 
 const allProperties: Property[] = [
   {
@@ -395,7 +399,7 @@ export default function YugaProperties() {
               >
                 {/* Image */}
                 <div className="relative overflow-hidden h-64">
-                  <img
+                  <OptimizedImage
                     src={prop.image}
                     alt={prop.title}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
@@ -561,6 +565,7 @@ export default function YugaProperties() {
             Detailed view of {selectedProperty?.title ?? "the selected property"}
           </DialogDescription>
           {selectedProperty && (
+            <Suspense fallback={<div className="flex items-center justify-center py-20"><div className="w-8 h-8 border-2 rounded-full animate-spin" style={{ borderColor: "hsl(var(--border))", borderTopColor: "hsl(var(--orange))" }} /></div>}>
             <PropertyModal
               property={selectedProperty}
               onClose={() => setSelectedId(null)}
@@ -573,6 +578,7 @@ export default function YugaProperties() {
               hasPrev={selectedIndex > 0}
               hasNext={selectedIndex < filtered.length - 1}
             />
+            </Suspense>
           )}
         </DialogContent>
       </Dialog>

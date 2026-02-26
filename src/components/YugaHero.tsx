@@ -11,11 +11,16 @@ export default function YugaHero() {
       id="home"
       className="relative min-h-screen flex items-center justify-center overflow-hidden"
     >
-      {/* Background image */}
-      <div
-        className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: `url(${heroBg})` }}
-      />
+      {/* Background image — eager load for LCP */}
+      <div className="absolute inset-0">
+        <img
+          src={heroBg}
+          alt=""
+          fetchPriority="high"
+          decoding="async"
+          className="w-full h-full object-cover"
+        />
+      </div>
       {/* Gradient overlay */}
       <div
         className="absolute inset-0"

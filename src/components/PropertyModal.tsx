@@ -58,6 +58,8 @@ export default function PropertyModal({
           <img
             src={property.image}
             alt={property.title}
+            loading="lazy"
+            decoding="async"
             className="w-full h-full object-cover"
           />
           <div

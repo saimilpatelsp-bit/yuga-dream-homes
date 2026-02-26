@@ -523,7 +523,7 @@ export default function YugaProperties() {
                         title="Inquire on WhatsApp"
                       >
                         <MessageCircle size={13} />
-                        WhatsApp
+                        Inquire on WhatsApp
                       </a>
                       <button
                         onClick={(e) => { e.stopPropagation(); setSelectedId(prop.id); }}

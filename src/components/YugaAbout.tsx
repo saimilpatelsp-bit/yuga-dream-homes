@@ -1,6 +1,7 @@
 import { CheckCircle } from "lucide-react";
 import aboutImg from "@/assets/about-us.jpg";
 import ScrollReveal from "@/components/ScrollReveal";
+import OptimizedImage from "@/components/OptimizedImage";
 
 const pillars = [
   "10+ years shaping premium real estate in Gujarat",
@@ -21,7 +22,7 @@ export default function YugaAbout() {
                 className="absolute -top-5 -left-5 w-full h-full rounded-none"
                 style={{ border: "3px solid hsl(var(--orange))", zIndex: 0 }}
               />
-              <img
+              <OptimizedImage
                 src={aboutImg}
                 alt="Yuga Realtors office — The Yuga Legacy"
                 className="relative z-10 w-full h-[520px] object-cover shadow-2xl"

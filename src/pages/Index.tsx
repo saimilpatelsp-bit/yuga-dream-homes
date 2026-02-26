@@ -5,6 +5,7 @@ import YugaAbout from "@/components/YugaAbout";
 import YugaTestimonials from "@/components/YugaTestimonials";
 import YugaContact from "@/components/YugaContact";
 import YugaFooter from "@/components/YugaFooter";
+import WhatsAppFAB from "@/components/WhatsAppFAB";
 
 const Index = () => {
   return (
@@ -16,6 +17,7 @@ const Index = () => {
       <YugaTestimonials />
       <YugaContact />
       <YugaFooter />
+      <WhatsAppFAB />
     </main>
   );
 };

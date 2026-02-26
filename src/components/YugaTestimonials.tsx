@@ -77,7 +77,7 @@ export default function YugaTestimonials() {
           </h2>
           <div className="orange-divider mx-auto mb-6" />
           <p className="text-sm max-w-lg mx-auto" style={{ color: "hsl(0 0% 55%)" }}>
-            Trusted by hundreds of families and investors across India.
+            Trusted by hundreds of families and investors across Ahmedabad &amp; Anand, Gujarat.
           </p>
         </div>
 

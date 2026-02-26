@@ -65,7 +65,7 @@ export default function YugaAbout() {
               >
                 At Yuga Realtors, we believe a property is more than just a
                 transaction—it's a milestone. Based in the heart of Anand and
-                Ahmedabad, Gujarat, we have spent over a decade bridging the gap
+                Ahmedabad &amp; Anand, Gujarat, we have spent over a decade bridging the gap
                 between visionary developers and discerning homeowners. Whether
                 you are looking for your first apartment or a high-yield
                 commercial investment, our team provides transparent, data-driven

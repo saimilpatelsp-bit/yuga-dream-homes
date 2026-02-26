@@ -52,7 +52,7 @@ export default function YugaFooter() {
                 className="text-xs leading-6 mb-8 max-w-xs"
                 style={{ color: "hsl(0 0% 45%)" }}
               >
-                Follow our journey for the latest property updates in Anand And Ahmedabad.
+                Follow our journey for the latest property updates in Ahmedabad &amp; Anand, Gujarat.
               </p>
               <div className="flex gap-4">
                 {socials.map(({ icon: Icon, href, label }) => (

@@ -252,11 +252,11 @@ export default function YugaProperties() {
           </h2>
           <div className="orange-divider mx-auto mb-6" />
           <p
-            className="max-w-xl mx-auto text-base leading-relaxed font-body"
+            className="max-w-xl mx-auto text-base leading-relaxed"
             style={{ color: "hsl(var(--muted-foreground))" }}
           >
-            Every listing is meticulously vetted to meet the highest standards
-            of quality, location, and long-term value.
+            Each property is meticulously selected to meet the highest standards
+            of luxury, location, and lifestyle.
           </p>
         </div>
 
@@ -523,7 +523,7 @@ export default function YugaProperties() {
                         title="Inquire on WhatsApp"
                       >
                         <MessageCircle size={13} />
-                        Inquire
+                        WhatsApp
                       </a>
                       <button
                         onClick={(e) => { e.stopPropagation(); setSelectedId(prop.id); }}

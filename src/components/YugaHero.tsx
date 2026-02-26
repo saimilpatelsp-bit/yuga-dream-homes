@@ -52,9 +52,9 @@ export default function YugaHero() {
             fontFamily: "var(--font-body)",
           }}
         >
-          With over a decade of trusted expertise in Anand, Gujarat and Ahmedabad, Yuga Realtors
-          offers discerning clients a curated portfolio of premium residences and
-          high-yield commercial investments — guided by integrity at every step.
+          Experience the pinnacle of real estate in Anand & Ahmedabad. From
+          luxury villas to strategic commercial spaces, Yuga Realtors brings
+          10+ years of local expertise to help you invest in your future.
         </p>
 
         <div
@@ -94,7 +94,7 @@ export default function YugaHero() {
         >
           {[
             { value: "500+", label: "Properties Sold" },
-            { value: "10+", label: "Years of Trust" },
+            { value: "15+", label: "Years of Trust" },
             { value: "98%", label: "Client Satisfaction" },
           ].map((stat) => (
             <div key={stat.label} className="text-center">

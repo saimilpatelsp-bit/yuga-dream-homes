@@ -210,7 +210,7 @@ export default function YugaTestimonials() {
               key={i}
               onClick={() => setCurrent(i)}
               aria-label={`Go to slide ${i + 1}`}
-              className="w-2 h-2 rounded-full transition-all duration-300"
+              className="h-2 rounded-full transition-all duration-300 min-w-[8px]"
               style={{
                 background: i === current ? "hsl(var(--orange))" : "hsl(0 0% 25%)",
                 width: i === current ? "24px" : "8px",

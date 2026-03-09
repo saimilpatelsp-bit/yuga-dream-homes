@@ -9,7 +9,7 @@ export default function WhatsAppFAB() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Inquire on WhatsApp"
-      className="fixed bottom-6 right-6 z-50 md:hidden flex items-center gap-2 px-5 py-3.5 rounded-full shadow-lg transition-all duration-300 hover:scale-105 active:scale-95"
+      className="fixed bottom-6 right-6 z-50 md:hidden flex items-center gap-2 px-5 min-h-[48px] rounded-full shadow-lg transition-all duration-300 hover:scale-105 active:scale-95"
       style={{
         background: "hsl(142 70% 40%)",
         color: "hsl(0 0% 100%)",

@@ -97,7 +97,7 @@ export default function YugaFooter() {
                   <li key={label}>
                     <button
                       onClick={() => scrollTo(href)}
-                      className="flex items-center gap-2 text-sm transition-colors group"
+                      className="flex items-center gap-2 text-sm transition-colors group min-h-[44px]"
                       style={{ color: "hsl(0 0% 60%)" }}
                       onMouseEnter={(e) =>
                         (e.currentTarget.style.color = "hsl(var(--orange))")

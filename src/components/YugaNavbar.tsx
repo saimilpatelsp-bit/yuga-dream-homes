@@ -67,7 +67,7 @@ export default function YugaNavbar() {
         </button>
 
         {/* Desktop nav */}
-        <nav className="hidden md:flex items-center gap-10">
+        <nav aria-label="Main navigation" className="hidden md:flex items-center gap-10">
           {navLinks.map((link) => (
             <button
               key={link.label}

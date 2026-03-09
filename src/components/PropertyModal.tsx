@@ -406,7 +406,7 @@ export default function PropertyModal({
                 {property.floorPlanUrl ? (
                   <img
                     src={property.floorPlanUrl}
-                    alt="3D Floor Plan"
+                    alt={`3D floor plan of ${property.title} in ${property.location}`}
                     className="w-full object-contain"
                   />
                 ) : (

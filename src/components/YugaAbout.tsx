@@ -24,7 +24,7 @@ export default function YugaAbout() {
               />
               <OptimizedImage
                 src={aboutImg}
-                alt="Yuga Realtors office — The Yuga Legacy"
+                alt="Yuga Realtors team office in Vallabh Vidhyanagar, Anand — trusted real estate consultants in Ahmedabad and Anand, Gujarat"
                 className="relative z-10 w-full h-[520px] object-cover shadow-2xl"
               />
               {/* Floating badge */}

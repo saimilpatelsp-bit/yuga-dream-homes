@@ -15,7 +15,7 @@ export default function YugaHero() {
       <div className="absolute inset-0">
         <img
           src={heroBg}
-          alt=""
+          alt="Luxury real estate properties by Yuga Realtors in Ahmedabad and Anand, Gujarat"
           fetchPriority="high"
           decoding="async"
           className="w-full h-full object-cover"

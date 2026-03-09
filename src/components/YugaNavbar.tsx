@@ -31,7 +31,7 @@ export default function YugaNavbar() {
   };
 
   return (
-    <header
+    <header role="banner"
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         scrolled ? "py-3" : "py-5"
       }`}
@@ -67,7 +67,7 @@ export default function YugaNavbar() {
         </button>
 
         {/* Desktop nav */}
-        <nav className="hidden md:flex items-center gap-10">
+        <nav aria-label="Main navigation" className="hidden md:flex items-center gap-10">
           {navLinks.map((link) => (
             <button
               key={link.label}

@@ -57,7 +57,7 @@ export default function PropertyModal({
         <div className="relative h-72 flex-shrink-0 overflow-hidden">
           <img
             src={property.image}
-            alt={property.title}
+            alt={`${property.title} — luxury ${property.beds}BHK property in ${property.location} by Yuga Realtors`}
             loading="lazy"
             decoding="async"
             className="w-full h-full object-cover"
@@ -363,7 +363,7 @@ export default function PropertyModal({
                   >
                     <img
                       src={property.image}
-                      alt={room}
+                      alt={`${room} view of ${property.title} by Yuga Realtors`}
                       className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110 brightness-75"
                     />
                     <div className="absolute inset-0 flex items-center justify-center">
@@ -406,7 +406,7 @@ export default function PropertyModal({
                 {property.floorPlanUrl ? (
                   <img
                     src={property.floorPlanUrl}
-                    alt="3D Floor Plan"
+                    alt={`3D floor plan of ${property.title} in ${property.location}`}
                     className="w-full object-contain"
                   />
                 ) : (

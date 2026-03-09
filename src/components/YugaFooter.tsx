@@ -20,7 +20,7 @@ export default function YugaFooter() {
   };
 
   return (
-    <footer style={{ background: "hsl(0 0% 6%)" }} className="pt-16 pb-8">
+    <footer role="contentinfo" style={{ background: "hsl(0 0% 6%)" }} className="pt-16 pb-8">
       <div className="container mx-auto px-6">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 pb-12 border-b"
           style={{ borderColor: "hsl(0 0% 18%)" }}

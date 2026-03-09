@@ -363,7 +363,7 @@ export default function PropertyModal({
                   >
                     <img
                       src={property.image}
-                      alt={room}
+                      alt={`${room} view of ${property.title} by Yuga Realtors`}
                       className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110 brightness-75"
                     />
                     <div className="absolute inset-0 flex items-center justify-center">

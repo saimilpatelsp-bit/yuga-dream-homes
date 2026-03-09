@@ -57,7 +57,7 @@ export default function PropertyModal({
         <div className="relative h-72 flex-shrink-0 overflow-hidden">
           <img
             src={property.image}
-            alt={property.title}
+            alt={`${property.title} — luxury ${property.beds}BHK property in ${property.location} by Yuga Realtors`}
             loading="lazy"
             decoding="async"
             className="w-full h-full object-cover"

@@ -184,7 +184,7 @@ export default function YugaTestimonials() {
           <button
             onClick={next}
             aria-label="Next testimonial"
-            className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 w-10 h-10 flex items-center justify-center transition-all duration-200 hidden md:flex"
+            className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 w-11 h-11 flex items-center justify-center transition-all duration-200 hidden md:flex"
             style={{
               background: "hsl(0 0% 14%)",
               color: "hsl(0 0% 70%)",

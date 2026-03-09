@@ -72,14 +72,14 @@ export default function YugaNavbar() {
             <button
               key={link.label}
               onClick={() => handleNav(link.href)}
-              className={`nav-link ${scrolled ? "" : "nav-link-light"}`}
+              className={`nav-link min-h-[44px] flex items-center ${scrolled ? "" : "nav-link-light"}`}
             >
               {link.label}
             </button>
           ))}
           <button
             onClick={() => handleNav("#contact")}
-            className="btn-primary text-xs py-3 px-6"
+            className="btn-primary text-xs"
           >
             Get in Touch
           </button>
@@ -89,25 +89,33 @@ export default function YugaNavbar() {
         <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
           <SheetTrigger asChild>
             <button
-              className="md:hidden p-2 focus:outline-none"
+              className="md:hidden w-11 h-11 flex items-center justify-center rounded-sm focus:outline-none"
               aria-label="Toggle menu"
-              style={{ color: "hsl(0 0% 95%)" }}
+              style={{
+                color: "hsl(0 0% 100%)",
+                background: "hsl(var(--orange) / 0.2)",
+                border: "1px solid hsl(var(--orange) / 0.4)",
+              }}
             >
-              <Menu size={24} />
+              <Menu size={22} />
             </button>
           </SheetTrigger>
           <SheetContent
-            side="right"
-            className="w-[300px] border-l-0 p-0"
+            side="bottom"
+            className="w-full border-t-0 p-0 rounded-t-2xl max-h-[85vh]"
             style={{
-              background: "hsl(0 0% 8% / 0.92)",
+              background: "hsl(0 0% 8% / 0.96)",
               backdropFilter: "blur(24px) saturate(180%)",
               WebkitBackdropFilter: "blur(24px) saturate(180%)",
             }}
           >
             <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
-            <div className="flex flex-col h-full pt-16 px-8">
-              <div className="mb-10">
+            {/* Bottom-sheet drag handle */}
+            <div className="flex justify-center pt-3 pb-2">
+              <div className="w-10 h-1 rounded-full" style={{ background: "hsl(0 0% 40%)" }} />
+            </div>
+            <div className="flex flex-col px-8 pb-8">
+              <div className="mb-6 text-center">
                 <span
                   className="font-display text-2xl font-bold"
                   style={{ color: "hsl(var(--orange))" }}
@@ -127,7 +135,7 @@ export default function YugaNavbar() {
                   <button
                     key={link.label}
                     onClick={() => handleNav(link.href)}
-                    className="py-4 text-left text-sm font-medium tracking-wide transition-colors border-b"
+                    className="min-h-[48px] flex items-center text-left text-base font-medium tracking-wide transition-colors border-b"
                     style={{
                       color: "hsl(0 0% 85%)",
                       borderColor: "hsl(0 0% 100% / 0.06)",
@@ -144,16 +152,16 @@ export default function YugaNavbar() {
                 ))}
               </nav>
 
-              <div className="mt-8">
+              <div className="mt-6">
                 <button
                   onClick={() => handleNav("#contact")}
-                  className="btn-primary w-full justify-center text-xs py-3"
+                  className="btn-primary w-full justify-center text-xs"
                 >
                   Get in Touch
                 </button>
               </div>
 
-              <div className="mt-auto pb-8">
+              <div className="pt-6 text-center">
                 <p className="text-[10px]" style={{ color: "hsl(0 0% 35%)" }}>
                   © {new Date().getFullYear()} Yuga Realtors
                 </p>

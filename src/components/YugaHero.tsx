@@ -36,8 +36,9 @@ export default function YugaHero() {
         </div>
 
         <h1
-          className="display-heading animate-fade-up mx-auto max-w-4xl text-5xl sm:text-6xl lg:text-7xl xl:text-8xl mb-8"
+          className="display-heading animate-fade-up mx-auto max-w-4xl mb-8"
           style={{
+            fontSize: "clamp(2.25rem, 6vw + 0.5rem, 6rem)",
             color: "hsl(0 0% 100%)",
             animationDelay: "0.2s",
             opacity: 0,
@@ -49,8 +50,9 @@ export default function YugaHero() {
         </h1>
 
         <p
-          className="animate-fade-up mx-auto max-w-2xl text-lg leading-relaxed mb-12"
+          className="animate-fade-up mx-auto max-w-2xl leading-relaxed mb-12"
           style={{
+            fontSize: "clamp(0.875rem, 1.5vw + 0.25rem, 1.125rem)",
             color: "hsl(0 0% 85%)",
             animationDelay: "0.4s",
             opacity: 0,
@@ -90,7 +92,7 @@ export default function YugaHero() {
 
         {/* Stats bar */}
         <div
-          className="animate-fade-up mt-20 grid grid-cols-3 gap-8 max-w-lg mx-auto border-t pt-10"
+          className="animate-fade-up mt-20 grid grid-cols-3 gap-4 sm:gap-8 max-w-lg mx-auto border-t pt-10"
           style={{
             borderColor: "hsl(0 0% 100% / 0.2)",
             animationDelay: "0.8s",
@@ -104,12 +106,12 @@ export default function YugaHero() {
           ].map((stat) => (
             <div key={stat.label} className="text-center">
               <div
-                className="font-display text-3xl font-bold"
-                style={{ color: "hsl(var(--orange))" }}
+                className="font-display font-bold"
+                style={{ color: "hsl(var(--orange))", fontSize: "clamp(1.5rem, 3vw, 2rem)" }}
               >
                 {stat.value}
               </div>
-              <div className="text-xs tracking-widest uppercase mt-1" style={{ color: "hsl(0 0% 70%)" }}>
+              <div className="text-[10px] sm:text-xs tracking-widest uppercase mt-1" style={{ color: "hsl(0 0% 70%)" }}>
                 {stat.label}
               </div>
             </div>
@@ -120,7 +122,7 @@ export default function YugaHero() {
       {/* Scroll indicator */}
       <button
         onClick={() => scrollTo("#properties")}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce"
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce w-11 h-11 flex items-center justify-center"
         aria-label="Scroll down"
         style={{ color: "hsl(var(--orange))" }}
       >

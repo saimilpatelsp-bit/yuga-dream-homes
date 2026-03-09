@@ -138,10 +138,11 @@
     color: hsl(var(--orange));
   }
 
-  /* Display heading */
+  /* Display heading — fluid typography */
   .display-heading {
     font-family: var(--font-display);
     @apply font-bold leading-tight;
+    font-size: clamp(1.75rem, 4vw + 0.5rem, 3.5rem);
   }
 
   /* Card hover lift */
@@ -155,9 +156,12 @@
     box-shadow: var(--shadow-card-hover);
   }
 
-  /* Orange CTA button */
+  /* Orange CTA button — 44px min touch target */
   .btn-primary {
-    @apply inline-flex items-center gap-2 rounded-none px-8 py-4 text-sm font-semibold tracking-widest uppercase transition-all duration-300;
+    @apply inline-flex items-center gap-2 rounded-none px-8 text-sm font-semibold tracking-widest uppercase transition-all duration-300;
+    min-height: 44px;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
     background: hsl(var(--orange));
     color: hsl(var(--accent-foreground));
   }
@@ -167,9 +171,12 @@
     transform: translateY(-1px);
   }
 
-  /* Outline button */
+  /* Outline button — 44px min touch target */
   .btn-outline {
-    @apply inline-flex items-center gap-2 rounded-none border-2 px-8 py-4 text-sm font-semibold tracking-widest uppercase transition-all duration-300;
+    @apply inline-flex items-center gap-2 rounded-none border-2 px-8 text-sm font-semibold tracking-widest uppercase transition-all duration-300;
+    min-height: 44px;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
     border-color: hsl(var(--orange));
     color: hsl(var(--orange));
   }

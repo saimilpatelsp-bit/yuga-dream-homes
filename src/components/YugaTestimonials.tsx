@@ -164,7 +164,7 @@ export default function YugaTestimonials() {
           <button
             onClick={prev}
             aria-label="Previous testimonial"
-            className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 w-10 h-10 flex items-center justify-center transition-all duration-200 hidden md:flex"
+            className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 w-11 h-11 flex items-center justify-center transition-all duration-200 hidden md:flex"
             style={{
               background: "hsl(0 0% 14%)",
               color: "hsl(0 0% 70%)",
@@ -184,7 +184,7 @@ export default function YugaTestimonials() {
           <button
             onClick={next}
             aria-label="Next testimonial"
-            className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 w-10 h-10 flex items-center justify-center transition-all duration-200 hidden md:flex"
+            className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 w-11 h-11 flex items-center justify-center transition-all duration-200 hidden md:flex"
             style={{
               background: "hsl(0 0% 14%)",
               color: "hsl(0 0% 70%)",
@@ -210,7 +210,7 @@ export default function YugaTestimonials() {
               key={i}
               onClick={() => setCurrent(i)}
               aria-label={`Go to slide ${i + 1}`}
-              className="w-2 h-2 rounded-full transition-all duration-300"
+              className="h-2 rounded-full transition-all duration-300 min-w-[8px]"
               style={{
                 background: i === current ? "hsl(var(--orange))" : "hsl(0 0% 25%)",
                 width: i === current ? "24px" : "8px",

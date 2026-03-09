@@ -62,7 +62,7 @@ export default function YugaFooter() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={label}
-                    className="w-10 h-10 flex items-center justify-center transition-all duration-200"
+                    className="w-11 h-11 flex items-center justify-center transition-all duration-200"
                     style={{
                       background: "hsl(0 0% 14%)",
                       color: "hsl(0 0% 65%)",

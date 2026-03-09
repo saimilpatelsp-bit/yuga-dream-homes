@@ -138,10 +138,11 @@
     color: hsl(var(--orange));
   }
 
-  /* Display heading */
+  /* Display heading — fluid typography */
   .display-heading {
     font-family: var(--font-display);
     @apply font-bold leading-tight;
+    font-size: clamp(1.75rem, 4vw + 0.5rem, 3.5rem);
   }
 
   /* Card hover lift */

@@ -72,7 +72,7 @@ export default function YugaNavbar() {
             <button
               key={link.label}
               onClick={() => handleNav(link.href)}
-              className={`nav-link min-h-[44px] flex items-center ${scrolled ? "" : "nav-link-light"}`}
+              className="nav-link nav-link-light min-h-[44px] flex items-center"
             >
               {link.label}
             </button>

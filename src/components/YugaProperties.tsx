@@ -522,12 +522,12 @@ export default function YugaProperties() {
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={(e) => e.stopPropagation()}
-                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-[11px] font-semibold tracking-wide uppercase transition-all hover:brightness-110"
+                        className="flex items-center gap-1 px-2 py-1 rounded-sm text-[9px] font-semibold tracking-wide uppercase transition-all hover:brightness-110 whitespace-nowrap"
                         style={{ background: "hsl(142 70% 40%)", color: "hsl(0 0% 100%)" }}
                         title="Inquire on WhatsApp"
                       >
-                        <MessageCircle size={13} />
-                        Inquire on WhatsApp
+                        <MessageCircle size={10} />
+                        Inquire
                       </a>
                       <button
                         onClick={(e) => { e.stopPropagation(); setSelectedId(prop.id); }}

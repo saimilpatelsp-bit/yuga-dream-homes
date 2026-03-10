@@ -37,7 +37,7 @@ export default function YugaNavbar() {
       }`}
       style={{
         background: scrolled
-          ? "hsl(0 0% 8% / 0.72)"
+          ? "hsl(0 0% 8% / 0.95)"
           : "hsl(0 0% 0% / 0.15)",
         backdropFilter: "blur(16px) saturate(180%)",
         WebkitBackdropFilter: "blur(16px) saturate(180%)",

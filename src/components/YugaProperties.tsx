@@ -148,7 +148,7 @@ export default function YugaProperties() {
 
         {/* ── Property Grid ── */}
           <div className="grid gap-8" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))" }}>
-            {filtered.map((prop) => (
+            {allProperties.map((prop) => (
               <article
                 key={prop.id}
                 className="property-card group cursor-pointer transition-transform duration-300 hover:scale-[1.03]"

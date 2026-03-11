@@ -299,7 +299,6 @@ export default function YugaProperties() {
               </article>
             ))}
           </div>
-        )}
 
       </div>
 

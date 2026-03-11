@@ -1,5 +1,5 @@
 import { useState, lazy, Suspense } from "react";
-import { BedDouble, Bath, Maximize2, MapPin, ArrowRight, Play, LayoutGrid, MessageCircle } from "lucide-react";
+import { BedDouble, Bath, Maximize2, MapPin, ArrowRight, MessageCircle } from "lucide-react";
 import prop1 from "@/assets/property-1.jpg";
 import prop2 from "@/assets/property-2.jpg";
 import prop3 from "@/assets/property-3.jpg";
@@ -205,31 +205,6 @@ export default function YugaProperties() {
                     {prop.status}
                   </span>
 
-                  {/* Quick-action overlay */}
-                  <div
-                    className="absolute inset-0 flex items-center justify-center gap-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                    style={{ background: "hsl(0 0% 0% / 0.45)" }}
-                  >
-                    <button
-                      onClick={(e) => { e.stopPropagation(); setSelectedId(prop.id); }}
-                      className="flex items-center gap-2 px-4 py-2 text-xs font-semibold tracking-wide uppercase transition-all"
-                      style={{ background: "hsl(var(--orange))", color: "hsl(0 0% 100%)" }}
-                    >
-                      <Play size={11} />
-                      Virtual Tour
-                    </button>
-                    <button
-                      onClick={(e) => { e.stopPropagation(); setSelectedId(prop.id); }}
-                      className="flex items-center gap-2 px-4 py-2 text-xs font-semibold tracking-wide uppercase transition-all"
-                      style={{
-                        background: "hsl(0 0% 100%)",
-                        color: "hsl(var(--charcoal))",
-                      }}
-                    >
-                      <LayoutGrid size={11} />
-                      Floor Plan
-                    </button>
-                  </div>
 
                   {/* Price tag */}
                   <div

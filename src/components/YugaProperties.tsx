@@ -336,13 +336,13 @@ export default function YugaProperties() {
               property={selectedProperty}
               onClose={() => setSelectedId(null)}
               onPrev={() =>
-                setSelectedId(filtered[selectedIndex - 1]?.id ?? selectedId)
+                setSelectedId(allProperties[selectedIndex - 1]?.id ?? selectedId)
               }
               onNext={() =>
-                setSelectedId(filtered[selectedIndex + 1]?.id ?? selectedId)
+                setSelectedId(allProperties[selectedIndex + 1]?.id ?? selectedId)
               }
               hasPrev={selectedIndex > 0}
-              hasNext={selectedIndex < filtered.length - 1}
+              hasNext={selectedIndex < allProperties.length - 1}
             />
             </Suspense>
           )}

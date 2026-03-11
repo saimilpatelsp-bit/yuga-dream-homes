@@ -118,42 +118,11 @@ const allProperties: Property[] = [
 export default function YugaProperties() {
   const [selectedId, setSelectedId] = useState<number | null>(null);
 
-  const SelectField = ({
-    label,
-    options,
-    value,
-    onChange,
-  }: {
-    label: string;
-    options: string[];
-    value: string;
-    onChange: (v: string) => void;
-  }) => (
-    <div className="flex flex-col gap-1">
-      <label
-        className="text-[10px] font-semibold tracking-[0.2em] uppercase"
-        style={{ color: "hsl(var(--muted-foreground))" }}
-      >
-        {label}
-      </label>
-      <select
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        className="border-b-2 bg-transparent py-2 text-sm outline-none cursor-pointer appearance-none pr-6 transition-colors"
-        style={{
-          borderColor: value !== options[0] ? "hsl(var(--orange))" : "hsl(var(--border))",
-          color: "hsl(var(--charcoal))",
-          fontFamily: "var(--font-body)",
-        }}
-      >
-        {options.map((o) => (
-          <option key={o} value={o}>
-            {o}
-          </option>
-        ))}
-      </select>
-    </div>
-  );
+  const selectedIndex = selectedId
+    ? allProperties.findIndex((p) => p.id === selectedId)
+    : -1;
+  const selectedProperty =
+    selectedIndex >= 0 ? allProperties[selectedIndex] : null;
 
   return (
     <section id="properties" className="py-28 bg-cream">
@@ -177,132 +146,7 @@ export default function YugaProperties() {
           </p>
         </div>
 
-        {/* ── Filter Bar ── */}
-        <div
-          className="mb-10 p-5 rounded-none"
-          style={{ background: "hsl(var(--card))", boxShadow: "var(--shadow-card)" }}
-        >
-          <div className="flex items-center justify-between mb-4">
-            <button
-              className="flex items-center gap-2 text-xs font-semibold tracking-widest uppercase transition-colors"
-              style={{ color: filtersOpen ? "hsl(var(--orange))" : "hsl(var(--charcoal))" }}
-              onClick={() => setFiltersOpen(!filtersOpen)}
-            >
-              <SlidersHorizontal size={14} />
-              Filter Properties
-              {activeFilterCount > 0 && (
-                <span
-                  className="ml-1 w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold"
-                  style={{ background: "hsl(var(--orange))", color: "hsl(0 0% 100%)" }}
-                >
-                  {activeFilterCount}
-                </span>
-              )}
-            </button>
-
-            <div className="flex items-center gap-4">
-              <span className="text-sm" style={{ color: "hsl(var(--muted-foreground))" }}>
-                <span className="font-semibold" style={{ color: "hsl(var(--charcoal))" }}>
-                  {filtered.length}
-                </span>{" "}
-                of {allProperties.length} properties
-              </span>
-              {activeFilterCount > 0 && (
-                <button
-                  className="flex items-center gap-1 text-xs font-semibold tracking-wide"
-                  style={{ color: "hsl(var(--orange))" }}
-                  onClick={() => setFilters(defaultFilters)}
-                >
-                  <X size={12} />
-                  Clear All
-                </button>
-              )}
-            </div>
-          </div>
-
-          {/* Expandable filter grid */}
-          <div
-            className="overflow-hidden transition-all duration-300"
-            style={{ maxHeight: filtersOpen ? "200px" : "0px" }}
-          >
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 pt-2 border-t" style={{ borderColor: "hsl(var(--border))" }}>
-              <SelectField
-                label="Location"
-                options={LOCATIONS}
-                value={filters.location}
-                onChange={(v) => setFilters((f) => ({ ...f, location: v }))}
-              />
-              <SelectField
-                label="Status"
-                options={STATUSES}
-                value={filters.status}
-                onChange={(v) => setFilters((f) => ({ ...f, status: v }))}
-              />
-              <SelectField
-                label="Bedrooms"
-                options={BED_OPTIONS}
-                value={filters.beds}
-                onChange={(v) => setFilters((f) => ({ ...f, beds: v }))}
-              />
-              <div className="flex flex-col gap-1">
-                <label
-                  className="text-[10px] font-semibold tracking-[0.2em] uppercase"
-                  style={{ color: "hsl(var(--muted-foreground))" }}
-                >
-                  Price Range
-                </label>
-                <select
-                  value={filters.priceRange}
-                  onChange={(e) =>
-                    setFilters((f) => ({ ...f, priceRange: +e.target.value }))
-                  }
-                  className="border-b-2 bg-transparent py-2 text-sm outline-none cursor-pointer appearance-none pr-6 transition-colors"
-                  style={{
-                    borderColor:
-                      filters.priceRange !== 0
-                        ? "hsl(var(--orange))"
-                        : "hsl(var(--border))",
-                    color: "hsl(var(--charcoal))",
-                    fontFamily: "var(--font-body)",
-                  }}
-                >
-                  {PRICE_RANGES.map((r, i) => (
-                    <option key={r.label} value={i}>
-                      {r.label}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </div>
-          </div>
-        </div>
-
         {/* ── Property Grid ── */}
-        {filtered.length === 0 ? (
-          <div className="text-center py-24">
-            <div
-              className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4"
-              style={{ background: "hsl(var(--orange) / 0.1)" }}
-            >
-              <SlidersHorizontal size={24} style={{ color: "hsl(var(--orange))" }} />
-            </div>
-            <h3
-              className="font-display text-xl font-semibold mb-2"
-              style={{ color: "hsl(var(--charcoal))" }}
-            >
-              No Properties Found
-            </h3>
-            <p className="text-sm mb-6" style={{ color: "hsl(var(--muted-foreground))" }}>
-              Try adjusting your filters to see more results.
-            </p>
-            <button
-              className="btn-outline"
-              onClick={() => setFilters(defaultFilters)}
-            >
-              Reset Filters
-            </button>
-          </div>
-        ) : (
           <div className="grid gap-8" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))" }}>
             {filtered.map((prop) => (
               <article

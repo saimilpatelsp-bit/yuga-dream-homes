@@ -544,15 +544,6 @@ export default function YugaProperties() {
           </div>
         )}
 
-        <div className="mt-14 text-center">
-          <button
-            className="btn-outline"
-            onClick={() => setFiltersOpen(true)}
-          >
-            Explore All Properties
-            <ArrowRight size={15} />
-          </button>
-        </div>
       </div>
 
       {/* Property Detail Dialog (Shadcn/Radix) */}

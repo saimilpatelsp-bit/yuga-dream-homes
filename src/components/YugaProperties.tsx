@@ -114,6 +114,25 @@ const allProperties: Property[] = [
     yearBuilt: 2022,
   },
 ];
+function getWhatsAppUrl(prop: Property) {
+  const msg = encodeURIComponent(
+    `Hi Yuga Realtors! I'm interested in "${prop.title}" at ${prop.location} (${prop.price}). Please share more details.`
+  );
+  return `https://wa.me/919737663396?text=${msg}`;
+}
+
+function getStatusColor(status: string) {
+  switch (status) {
+    case "Ready to Move":
+      return "hsl(142 70% 45% / 0.9)";
+    case "Under Construction":
+      return "hsl(45 95% 45% / 0.9)";
+    case "Sold":
+      return "hsl(0 72% 51% / 0.9)";
+    default:
+      return "hsl(var(--muted-foreground))";
+  }
+}
 
 export default function YugaProperties() {
   const [selectedId, setSelectedId] = useState<number | null>(null);

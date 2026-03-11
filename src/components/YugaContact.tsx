@@ -118,14 +118,27 @@ export default function YugaContact() {
     if (!validate()) return;
     setSubmitting(true);
 
-    // Run auto-responder + CRM sync in parallel
-    await Promise.all([
-      simulateAutoResponder(),
-      syncToCRM(form),
-    ]);
+    // Build WhatsApp message with form details
+    const lines = [
+      `Hi Yuga Realtors! I'd like to request a callback.`,
+      ``,
+      `*Name:* ${form.name}`,
+      `*WhatsApp:* ${form.whatsapp}`,
+      `*Interest:* ${form.interest}`,
+    ];
+    if (form.visitDate) lines.push(`*Preferred Visit Date:* ${form.visitDate}`);
+    if (form.visitTime) lines.push(`*Preferred Visit Time:* ${form.visitTime}`);
+
+    const whatsappUrl = `https://wa.me/919737663396?text=${encodeURIComponent(lines.join("\n"))}`;
+
+    // Run CRM sync if configured
+    await syncToCRM(form);
 
     setSubmitting(false);
     setSubmitted(true);
+
+    // Open WhatsApp in new tab
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
   };
 
   const handleReset = () => {

@@ -1,5 +1,5 @@
-import { useState, useMemo, lazy, Suspense } from "react";
-import { BedDouble, Bath, Maximize2, MapPin, ArrowRight, SlidersHorizontal, X, Play, LayoutGrid, MessageCircle } from "lucide-react";
+import { useState, lazy, Suspense } from "react";
+import { BedDouble, Bath, Maximize2, MapPin, ArrowRight, Play, LayoutGrid, MessageCircle } from "lucide-react";
 import prop1 from "@/assets/property-1.jpg";
 import prop2 from "@/assets/property-2.jpg";
 import prop3 from "@/assets/property-3.jpg";
@@ -114,42 +114,11 @@ const allProperties: Property[] = [
     yearBuilt: 2022,
   },
 ];
-
-const LOCATIONS = ["All Locations", "Mumbai", "Bangalore", "Hyderabad"];
-const STATUSES = ["All Status", "Ready to Move", "Under Construction", "Sold"];
-const BED_OPTIONS = ["Any", "2+", "3+", "4+", "5+"];
-const PRICE_RANGES = [
-  { label: "Any Price", min: 0, max: Infinity },
-  { label: "Under ₹2 Cr", min: 0, max: 2 },
-  { label: "₹2 – ₹4 Cr", min: 2, max: 4 },
-  { label: "₹4 – ₹6 Cr", min: 4, max: 6 },
-  { label: "₹6 Cr+", min: 6, max: Infinity },
-];
-
-function parseCrore(price: string): number {
-  const match = price.match(/[\d.]+/);
-  return match ? parseFloat(match[0]) : 0;
-}
-
-interface Filters {
-  location: string;
-  status: string;
-  beds: string;
-  priceRange: number;
-}
-
-const defaultFilters: Filters = {
-  location: "All Locations",
-  status: "All Status",
-  beds: "Any",
-  priceRange: 0,
-};
-
 function getWhatsAppUrl(prop: Property) {
   const msg = encodeURIComponent(
     `Hi Yuga Realtors! I'm interested in "${prop.title}" at ${prop.location} (${prop.price}). Please share more details.`
   );
-  return `https://wa.me/?text=${msg}`;
+  return `https://wa.me/919737663396?text=${msg}`;
 }
 
 function getStatusColor(status: string) {
@@ -166,81 +135,13 @@ function getStatusColor(status: string) {
 }
 
 export default function YugaProperties() {
-  const [filters, setFilters] = useState<Filters>(defaultFilters);
-  const [filtersOpen, setFiltersOpen] = useState(false);
   const [selectedId, setSelectedId] = useState<number | null>(null);
 
-  const filtered = useMemo(() => {
-    return allProperties.filter((p) => {
-      const price = parseCrore(p.price);
-      const range = PRICE_RANGES[filters.priceRange];
-
-      const locationMatch =
-        filters.location === "All Locations" ||
-        p.location.includes(filters.location);
-
-      const statusMatch =
-        filters.status === "All Status" || p.status === filters.status;
-
-      const bedsMatch =
-        filters.beds === "Any" ||
-        p.beds >= parseInt(filters.beds.replace("+", ""));
-
-      const priceMatch = price >= range.min && price <= range.max;
-
-      return locationMatch && statusMatch && bedsMatch && priceMatch;
-    });
-  }, [filters]);
-
   const selectedIndex = selectedId
-    ? filtered.findIndex((p) => p.id === selectedId)
+    ? allProperties.findIndex((p) => p.id === selectedId)
     : -1;
   const selectedProperty =
-    selectedIndex >= 0 ? filtered[selectedIndex] : null;
-
-  const activeFilterCount = [
-    filters.location !== "All Locations",
-    filters.status !== "All Status",
-    filters.beds !== "Any",
-    filters.priceRange !== 0,
-  ].filter(Boolean).length;
-
-  const SelectField = ({
-    label,
-    options,
-    value,
-    onChange,
-  }: {
-    label: string;
-    options: string[];
-    value: string;
-    onChange: (v: string) => void;
-  }) => (
-    <div className="flex flex-col gap-1">
-      <label
-        className="text-[10px] font-semibold tracking-[0.2em] uppercase"
-        style={{ color: "hsl(var(--muted-foreground))" }}
-      >
-        {label}
-      </label>
-      <select
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        className="border-b-2 bg-transparent py-2 text-sm outline-none cursor-pointer appearance-none pr-6 transition-colors"
-        style={{
-          borderColor: value !== options[0] ? "hsl(var(--orange))" : "hsl(var(--border))",
-          color: "hsl(var(--charcoal))",
-          fontFamily: "var(--font-body)",
-        }}
-      >
-        {options.map((o) => (
-          <option key={o} value={o}>
-            {o}
-          </option>
-        ))}
-      </select>
-    </div>
-  );
+    selectedIndex >= 0 ? allProperties[selectedIndex] : null;
 
   return (
     <section id="properties" className="py-28 bg-cream">
@@ -264,134 +165,9 @@ export default function YugaProperties() {
           </p>
         </div>
 
-        {/* ── Filter Bar ── */}
-        <div
-          className="mb-10 p-5 rounded-none"
-          style={{ background: "hsl(var(--card))", boxShadow: "var(--shadow-card)" }}
-        >
-          <div className="flex items-center justify-between mb-4">
-            <button
-              className="flex items-center gap-2 text-xs font-semibold tracking-widest uppercase transition-colors"
-              style={{ color: filtersOpen ? "hsl(var(--orange))" : "hsl(var(--charcoal))" }}
-              onClick={() => setFiltersOpen(!filtersOpen)}
-            >
-              <SlidersHorizontal size={14} />
-              Filter Properties
-              {activeFilterCount > 0 && (
-                <span
-                  className="ml-1 w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold"
-                  style={{ background: "hsl(var(--orange))", color: "hsl(0 0% 100%)" }}
-                >
-                  {activeFilterCount}
-                </span>
-              )}
-            </button>
-
-            <div className="flex items-center gap-4">
-              <span className="text-sm" style={{ color: "hsl(var(--muted-foreground))" }}>
-                <span className="font-semibold" style={{ color: "hsl(var(--charcoal))" }}>
-                  {filtered.length}
-                </span>{" "}
-                of {allProperties.length} properties
-              </span>
-              {activeFilterCount > 0 && (
-                <button
-                  className="flex items-center gap-1 text-xs font-semibold tracking-wide"
-                  style={{ color: "hsl(var(--orange))" }}
-                  onClick={() => setFilters(defaultFilters)}
-                >
-                  <X size={12} />
-                  Clear All
-                </button>
-              )}
-            </div>
-          </div>
-
-          {/* Expandable filter grid */}
-          <div
-            className="overflow-hidden transition-all duration-300"
-            style={{ maxHeight: filtersOpen ? "200px" : "0px" }}
-          >
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 pt-2 border-t" style={{ borderColor: "hsl(var(--border))" }}>
-              <SelectField
-                label="Location"
-                options={LOCATIONS}
-                value={filters.location}
-                onChange={(v) => setFilters((f) => ({ ...f, location: v }))}
-              />
-              <SelectField
-                label="Status"
-                options={STATUSES}
-                value={filters.status}
-                onChange={(v) => setFilters((f) => ({ ...f, status: v }))}
-              />
-              <SelectField
-                label="Bedrooms"
-                options={BED_OPTIONS}
-                value={filters.beds}
-                onChange={(v) => setFilters((f) => ({ ...f, beds: v }))}
-              />
-              <div className="flex flex-col gap-1">
-                <label
-                  className="text-[10px] font-semibold tracking-[0.2em] uppercase"
-                  style={{ color: "hsl(var(--muted-foreground))" }}
-                >
-                  Price Range
-                </label>
-                <select
-                  value={filters.priceRange}
-                  onChange={(e) =>
-                    setFilters((f) => ({ ...f, priceRange: +e.target.value }))
-                  }
-                  className="border-b-2 bg-transparent py-2 text-sm outline-none cursor-pointer appearance-none pr-6 transition-colors"
-                  style={{
-                    borderColor:
-                      filters.priceRange !== 0
-                        ? "hsl(var(--orange))"
-                        : "hsl(var(--border))",
-                    color: "hsl(var(--charcoal))",
-                    fontFamily: "var(--font-body)",
-                  }}
-                >
-                  {PRICE_RANGES.map((r, i) => (
-                    <option key={r.label} value={i}>
-                      {r.label}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </div>
-          </div>
-        </div>
-
         {/* ── Property Grid ── */}
-        {filtered.length === 0 ? (
-          <div className="text-center py-24">
-            <div
-              className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4"
-              style={{ background: "hsl(var(--orange) / 0.1)" }}
-            >
-              <SlidersHorizontal size={24} style={{ color: "hsl(var(--orange))" }} />
-            </div>
-            <h3
-              className="font-display text-xl font-semibold mb-2"
-              style={{ color: "hsl(var(--charcoal))" }}
-            >
-              No Properties Found
-            </h3>
-            <p className="text-sm mb-6" style={{ color: "hsl(var(--muted-foreground))" }}>
-              Try adjusting your filters to see more results.
-            </p>
-            <button
-              className="btn-outline"
-              onClick={() => setFilters(defaultFilters)}
-            >
-              Reset Filters
-            </button>
-          </div>
-        ) : (
           <div className="grid gap-8" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))" }}>
-            {filtered.map((prop) => (
+            {allProperties.map((prop) => (
               <article
                 key={prop.id}
                 className="property-card group cursor-pointer transition-transform duration-300 hover:scale-[1.03]"
@@ -542,7 +318,6 @@ export default function YugaProperties() {
               </article>
             ))}
           </div>
-        )}
 
       </div>
 
@@ -561,13 +336,13 @@ export default function YugaProperties() {
               property={selectedProperty}
               onClose={() => setSelectedId(null)}
               onPrev={() =>
-                setSelectedId(filtered[selectedIndex - 1]?.id ?? selectedId)
+                setSelectedId(allProperties[selectedIndex - 1]?.id ?? selectedId)
               }
               onNext={() =>
-                setSelectedId(filtered[selectedIndex + 1]?.id ?? selectedId)
+                setSelectedId(allProperties[selectedIndex + 1]?.id ?? selectedId)
               }
               hasPrev={selectedIndex > 0}
-              hasNext={selectedIndex < filtered.length - 1}
+              hasNext={selectedIndex < allProperties.length - 1}
             />
             </Suspense>
           )}

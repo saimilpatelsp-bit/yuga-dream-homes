@@ -5,6 +5,7 @@ import WhatsAppFAB from "@/components/WhatsAppFAB";
 
 // Lazy-load below-the-fold sections for faster initial paint
 const YugaProperties = lazy(() => import("@/components/YugaProperties"));
+const HarmonyIconSection = lazy(() => import("@/components/HarmonyIconSection"));
 const YugaAbout = lazy(() => import("@/components/YugaAbout"));
 const YugaTestimonials = lazy(() => import("@/components/YugaTestimonials"));
 const YugaContact = lazy(() => import("@/components/YugaContact"));

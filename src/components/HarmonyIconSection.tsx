@@ -219,6 +219,5 @@ export default function HarmonyIconSection() {
           </div>
         </div>
       </section>
-    </>
   );
 }

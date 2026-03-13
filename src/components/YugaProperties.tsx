@@ -1,6 +1,6 @@
 import { useState, lazy, Suspense } from "react";
 import { BedDouble, Bath, Maximize2, MapPin, ArrowRight, MessageCircle } from "lucide-react";
-import prop1 from "@/assets/property-1.jpg";
+import prop1 from "@/assets/harmony-icon.jpg";
 import prop2 from "@/assets/property-2.jpg";
 import prop3 from "@/assets/property-3.jpg";
 import { type Property } from "@/components/PropertyModal";
@@ -15,8 +15,8 @@ const allProperties: Property[] = [
     id: 1,
     image: prop1,
     price: "₹4.8 Cr",
-    title: "Sky Penthouse",
-    location: "Bandra West, Mumbai",
+    title: "Harmony Icon",
+    location: "Thaltej, Ahmedabad",
     beds: 4,
     baths: 4,
     sqft: "3,800",

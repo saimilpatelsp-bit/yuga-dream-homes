@@ -1,8 +1,8 @@
+import { useEffect } from "react";
 import { CheckCircle, ArrowRight, MessageCircle } from "lucide-react";
 import harmonyImg from "@/assets/harmony-icon.jpg";
 import ScrollReveal from "@/components/ScrollReveal";
 import OptimizedImage from "@/components/OptimizedImage";
-import { Helmet } from "react-helmet-async";
 
 const benefits = [
   "Unmatched Footfall: Situated in the bustling Thaltej area, ensuring your business stays in the spotlight.",

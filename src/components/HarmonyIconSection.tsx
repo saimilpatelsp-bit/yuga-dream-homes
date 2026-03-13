@@ -61,16 +61,19 @@ function getWhatsAppUrl() {
 }
 
 export default function HarmonyIconSection() {
-  return (
-    <>
-      <Helmet>
-        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
-        <script type="application/ld+json">
-          {JSON.stringify(listingSchema)}
-        </script>
-      </Helmet>
+  useEffect(() => {
+    const schemas = [faqSchema, listingSchema];
+    const scripts: HTMLScriptElement[] = schemas.map((schema) => {
+      const script = document.createElement("script");
+      script.type = "application/ld+json";
+      script.textContent = JSON.stringify(schema);
+      document.head.appendChild(script);
+      return script;
+    });
+    return () => scripts.forEach((s) => s.remove());
+  }, []);
 
-      <section
+  return (
         id="harmony-icon"
         className="py-28"
         style={{ background: "hsl(var(--cream))" }}

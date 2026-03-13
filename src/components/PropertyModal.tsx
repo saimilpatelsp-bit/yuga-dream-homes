@@ -174,7 +174,9 @@ export default function PropertyModal({
                   className="font-display text-2xl font-bold mb-2"
                   style={{ color: "hsl(var(--charcoal))" }}
                 >
-                  {property.title}
+                  {property.title === "Harmony Icon"
+                    ? "Invest in Harmony Icon, Thaltej: The Premier Commercial Landmark of Ahmedabad West"
+                    : property.title}
                 </h2>
                 <div
                   className="flex items-center gap-1.5 text-sm mb-5"
@@ -183,10 +185,10 @@ export default function PropertyModal({
                   <MapPin size={13} style={{ color: "hsl(var(--orange))" }} />
                   {property.location}
                 </div>
-                <p className="text-sm leading-7" style={{ color: "hsl(var(--muted-foreground))" }}>
+                <div className="text-sm leading-7 whitespace-pre-line" style={{ color: "hsl(var(--muted-foreground))" }}>
                   {property.description ||
-                    `${property.title} is an exclusive residence nestled in the heart of ${property.location}. This meticulously designed property offers an unparalleled living experience, combining contemporary architecture with timeless elegance. Every detail has been thoughtfully crafted to provide the ultimate in luxury and comfort.`}
-                </p>
+                    `${property.title} is an exclusive residence nestled in the heart of ${property.location}. This meticulously designed property offers an unparalleled living experience, combining contemporary architecture with timeless elegance.`}
+                </div>
               </div>
 
               {/* Key stats */}

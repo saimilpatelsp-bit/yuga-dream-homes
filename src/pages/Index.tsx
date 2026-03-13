@@ -32,6 +32,8 @@ const Index = () => {
         <YugaProperties />
       </Suspense>
       <Suspense fallback={<SectionFallback />}>
+        <HarmonyIconSection />
+      <Suspense fallback={<SectionFallback />}>
         <YugaAbout />
       </Suspense>
       <Suspense fallback={<SectionFallback />}>

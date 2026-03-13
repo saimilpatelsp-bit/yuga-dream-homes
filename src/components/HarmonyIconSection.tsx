@@ -74,6 +74,7 @@ export default function HarmonyIconSection() {
   }, []);
 
   return (
+      <section
         id="harmony-icon"
         className="py-28"
         style={{ background: "hsl(var(--cream))" }}

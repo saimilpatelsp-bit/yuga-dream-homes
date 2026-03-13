@@ -24,8 +24,8 @@ const allProperties: Property[] = [
     badgeAccent: true,
     status: "Ready to Move",
     description:
-      "A sky-high masterpiece in Bandra West, this 4-bedroom penthouse redefines luxury living. With panoramic Arabian Sea views, a private infinity pool, and bespoke interiors, Sky Penthouse is a rare find in Mumbai's most coveted neighbourhood.",
-    amenities: ["Private Pool", "Sea View", "Concierge 24/7", "Smart Home", "Private Gym", "Valet Parking", "Wine Cellar", "Sun Deck"],
+      "The Opportunity: Searching for a high-yield real estate investment in Ahmedabad West? Harmony Icon stands as a beacon of growth and sophistication in the heart of Thaltej. This ready-to-move commercial project is specifically engineered for investors and business owners who demand maximum visibility and a prestigious address.\n\nWhy Choose Harmony Icon? Unlike standard commercial spaces, Harmony Icon offers a versatile range of property options tailored to various budget segments. Whether you are looking for a boutique retail outlet or a sprawling corporate office, this project ensures your business benefits from:\n\n• Unmatched Footfall: Situated in the bustling Thaltej area, ensuring your business stays in the spotlight.\n• Immediate ROI: As a ready-to-move project, you can begin operations or start earning rental income immediately.\n• Strategic Location: Nestled in Ahmedabad West's most desirable commercial hub, providing seamless connectivity to the city's main transit points.\n\nSecure Your Future with Yuga Realtors: At Yuga Realtors, we specialize in identifying properties that offer both stability and exciting returns. Harmony Icon isn't just a building; it's a strategic asset for your portfolio.",
+    amenities: ["High Footfall Zone", "Ready to Move", "Retail Spaces", "Office Units", "Prime Visibility", "Strategic Location", "Budget-Friendly Options", "Prestigious Address"],
     yearBuilt: 2023,
   },
   {

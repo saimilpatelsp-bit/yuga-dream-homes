@@ -177,7 +177,13 @@ export default function YugaProperties() {
                 <div className="relative overflow-hidden h-64">
                   <OptimizedImage
                     src={prop.image}
-                    alt={`${prop.title} — ${prop.beds}BHK ${prop.status} property in ${prop.location} by Yuga Realtors`}
+                    alt={
+                      prop.title === "Shilp Epitome"
+                        ? "Grade A Office Space for Sale in Shilp Epitome Bodakdev Ahmedabad"
+                        : prop.title === "Harmony Icon"
+                        ? "Grade A Office Space for Sale in Harmony Icon Thaltej Ahmedabad"
+                        : `${prop.title} — ${prop.beds}BHK ${prop.status} property in ${prop.location} by Yuga Realtors`
+                    }
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                   />
 

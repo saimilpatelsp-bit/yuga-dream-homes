@@ -183,6 +183,8 @@ export default function YugaProperties() {
                         ? "Grade A Office Space for Sale in Shilp Epitome Bodakdev Ahmedabad"
                         : prop.title === "Harmony Icon"
                         ? "Grade A Office Space for Sale in Harmony Icon Thaltej Ahmedabad"
+                        : prop.title === "World Trade Tower"
+                        ? "World Trade Tower Prahlad Nagar SG Highway Commercial Office Space Ahmedabad West"
                         : `${prop.title} — ${prop.beds}BHK ${prop.status} property in ${prop.location} by Yuga Realtors`
                     }
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"

@@ -186,6 +186,8 @@ export default function PropertyModal({
                     ? "Invest in Harmony Icon, Thaltej: The Premier Commercial Landmark of Ahmedabad West"
                     : property.title === "Shilp Epitome"
                     ? "Secure High-Yield Returns with Grade A Office Spaces at Shilp Epitome, Bodakdev"
+                    : property.title === "World Trade Tower"
+                    ? "Invest in a Global Landmark: World Trade Tower, Prahlad Nagar – SG Highway"
                     : property.title}
                 </h2>
                 <div

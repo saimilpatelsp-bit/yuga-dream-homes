@@ -57,7 +57,13 @@ export default function PropertyModal({
         <div className="relative h-72 flex-shrink-0 overflow-hidden">
           <img
             src={property.image}
-            alt={`${property.title} — luxury ${property.beds}BHK property in ${property.location} by Yuga Realtors`}
+            alt={
+              property.title === "Shilp Epitome"
+                ? "Grade A Office Space for Sale in Shilp Epitome Bodakdev Ahmedabad"
+                : property.title === "Harmony Icon"
+                ? "Grade A Office Space for Sale in Harmony Icon Thaltej Ahmedabad"
+                : `${property.title} — luxury ${property.beds}BHK property in ${property.location} by Yuga Realtors`
+            }
             loading="lazy"
             decoding="async"
             className="w-full h-full object-cover"
@@ -176,6 +182,8 @@ export default function PropertyModal({
                 >
                   {property.title === "Harmony Icon"
                     ? "Invest in Harmony Icon, Thaltej: The Premier Commercial Landmark of Ahmedabad West"
+                    : property.title === "Shilp Epitome"
+                    ? "Secure High-Yield Returns with Grade A Office Spaces at Shilp Epitome, Bodakdev"
                     : property.title}
                 </h2>
                 <div

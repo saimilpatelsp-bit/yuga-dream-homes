@@ -32,8 +32,8 @@ const allProperties: Property[] = [
     id: 2,
     image: prop2,
     price: "₹3.2 Cr",
-    title: "Tropical Villa",
-    location: "Whitefield, Bangalore",
+    title: "Shilp Epitome",
+    location: "Bodakdev, Ahmedabad",
     beds: 5,
     baths: 5,
     sqft: "5,200",
@@ -41,9 +41,9 @@ const allProperties: Property[] = [
     badgeAccent: false,
     status: "Ready to Move",
     description:
-      "Lush and serene, Tropical Villa is a five-bedroom estate surrounded by manicured gardens in Whitefield. Designed for families who value space and privacy, this residence seamlessly blends indoor living with outdoor grandeur.",
-    amenities: ["Landscaped Garden", "Home Theatre", "Smart Home", "Private Gym", "Clubhouse Access", "EV Charging", "Solar Panels", "Rainwater Harvesting"],
-    yearBuilt: 2021,
+      "The Investment Powerhouse: If you are aiming for stability and growth in the Ahmedabad West real estate market, Shilp Epitome in Bodakdev stands as a premier choice. This prestigious ready-to-move commercial project is designed for the modern investor who prioritizes luxury, location and long-term capital appreciation.\n\nWhy Shilp Epitome is a \"Smart Bet\" for Investors: Strategic property investment is about more than just square footage, it's about the quality of the tenant. Shilp Epitome offers Grade A office spaces that act as a magnet for top-tier corporate clients, ensuring:\n\n• Premium Rental Income: High-quality infrastructure attracts blue-chip companies willing to pay a premium for a Bodakdev address.\n• Immediate Revenue: As a fully completed, ready-to-occupy project, your investment starts working for you from Day 1.\n• Prime Commercial Hub: Located in the heart of Ahmedabad's most developed corporate corridor, offering unparalleled connectivity and status.\n\nExpert Guidance by Yuga Realtors: At Yuga Realtors, we don't just sell property; we build portfolios. We have identified Shilp Epitome as a \"most desirable\" commercial asset for those seeking exciting returns on investment within a structured budget.",
+    amenities: ["Grade A Offices", "Premium Rental Yield", "Ready to Occupy", "Corporate Hub", "Prime Visibility", "Strategic Location", "Blue-chip Tenants", "Prestigious Address"],
+    yearBuilt: 2023,
   },
   {
     id: 3,

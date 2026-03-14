@@ -1,6 +1,7 @@
 import { useState, lazy, Suspense } from "react";
 import { BedDouble, Bath, Maximize2, MapPin, ArrowRight, MessageCircle } from "lucide-react";
 import prop1 from "@/assets/harmony-icon.jpg";
+import wttImg from "@/assets/world-trade-tower.jpg";
 import prop2 from "@/assets/property-2.jpg";
 import prop3 from "@/assets/property-3.jpg";
 import { type Property } from "@/components/PropertyModal";
@@ -47,20 +48,20 @@ const allProperties: Property[] = [
   },
   {
     id: 3,
-    image: prop3,
+    image: wttImg,
     price: "₹6.5 Cr",
-    title: "Prestige Tower 32A",
-    location: "Hitech City, Hyderabad",
+    title: "World Trade Tower",
+    location: "Makarba, Ahmedabad",
     beds: 3,
     baths: 3,
     sqft: "2,950",
     badge: "Premium",
     badgeAccent: false,
-    status: "Under Construction",
+    status: "Ready to Move",
     description:
-      "A premium high-rise apartment in Hyderabad's technology hub. Prestige Tower 32A offers breathtaking city skyline views and access to world-class building amenities, perfectly positioned for the modern urban professional.",
-    amenities: ["City View", "Concierge 24/7", "Smart Home", "Rooftop Pool", "Co-working Space", "Valet Parking", "Wine Cellar", "Fitness Studio"],
-    yearBuilt: 2025,
+      "The Ultimate Business Address: For investors seeking a high-status commercial property on SG Highway, the World Trade Tower (WTT) offers an unparalleled opportunity. Strategically located in Prahlad Nagar, the most vibrant business district of Ahmedabad West, this iconic twin-tower development is designed for maximum corporate impact and high-velocity growth.\n\nScale, Visibility, and Success: World Trade Tower isn't just an office building; it's a 1.6-acre commercial ecosystem. With two massive towers housing 387 premium units, this project offers a variety of configurations to suit every budget—from ambitious startups to global corporations.\n\nWhy World Trade Tower is the Smart Choice:\n\n• Iconic Twin-Tower Design: A landmark project that provides your business with instant brand recognition.\n• Superior Footfall: Located in the heart of Prahlad Nagar, ensuring your retail or office space benefits from the highest traffic in Ahmedabad West.\n• Ready-to-Move Efficiency: Eliminate the wait—start your operations or begin collecting high-yield rental returns immediately.\n• Massive Infrastructure: Spread over 1.6 acres with ample parking and modern amenities, catering to the needs of modern enterprises.\n\nYour Investment Partner in Anand: At Yuga Realtors, we understand the Ahmedabad market better than anyone. Let us help you secure a unit in World Trade Tower, where vast dimensions meet world-class investment potential.",
+    amenities: ["Twin-Tower Design", "387 Premium Units", "1.6 Acre Campus", "Ready to Move", "Ample Parking", "Modern Amenities", "Prime SG Highway", "High Footfall Zone"],
+    yearBuilt: 2023,
   },
   {
     id: 4,
@@ -182,6 +183,8 @@ export default function YugaProperties() {
                         ? "Grade A Office Space for Sale in Shilp Epitome Bodakdev Ahmedabad"
                         : prop.title === "Harmony Icon"
                         ? "Grade A Office Space for Sale in Harmony Icon Thaltej Ahmedabad"
+                        : prop.title === "World Trade Tower"
+                        ? "World Trade Tower Prahlad Nagar SG Highway Commercial Office Space Ahmedabad West"
                         : `${prop.title} — ${prop.beds}BHK ${prop.status} property in ${prop.location} by Yuga Realtors`
                     }
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"

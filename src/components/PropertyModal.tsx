@@ -68,6 +68,8 @@ export default function PropertyModal({
                 ? "Akshar Square Bodakdev Commercial Showroom and Office Space Ahmedabad West"
                 : property.title === "Zaveri Priviera"
                 ? "Zaveri Priviera Nehrunagar 132 Ft Ring Road Commercial Office and Retail Space Ahmedabad West"
+                : property.title === "KP Epitome"
+                ? "KP Epitome Prahlad Nagar SG Highway 3-Tower Commercial Project Office Space Ahmedabad West"
                 : `${property.title} — luxury ${property.beds}BHK property in ${property.location} by Yuga Realtors`
             }
             loading="lazy"

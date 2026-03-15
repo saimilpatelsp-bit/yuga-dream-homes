@@ -4,6 +4,7 @@ import prop1 from "@/assets/harmony-icon.jpg";
 import wttImg from "@/assets/world-trade-tower.jpg";
 import prop2 from "@/assets/property-2.jpg";
 import prop3 from "@/assets/property-3.jpg";
+import aksharImg from "@/assets/akshar-square.jpg";
 import { type Property } from "@/components/PropertyModal";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import OptimizedImage from "@/components/OptimizedImage";
@@ -65,20 +66,20 @@ const allProperties: Property[] = [
   },
   {
     id: 4,
-    image: prop1,
-    price: "₹1.9 Cr",
-    title: "Garden Retreat",
-    location: "Jubilee Hills, Hyderabad",
+    image: aksharImg,
+    price: "₹2.5 Cr",
+    title: "Akshar Square",
+    location: "Bodakdev, Ahmedabad",
     beds: 3,
-    baths: 2,
-    sqft: "2,200",
-    badge: "Value Pick",
-    badgeAccent: false,
-    status: "Ready to Move",
+    baths: 3,
+    sqft: "2,800",
+    badge: "Hot Deal",
+    badgeAccent: true,
+    status: "Under Construction",
     description:
-      "A charming three-bedroom home tucked in a leafy pocket of Jubilee Hills. Garden Retreat offers a peaceful sanctuary without compromising on connectivity or lifestyle amenities.",
-    amenities: ["Garden", "Modular Kitchen", "Power Backup", "Covered Parking", "Security", "Club Access"],
-    yearBuilt: 2020,
+      "The Future of Business in Ahmedabad West: Position your investment at the forefront of growth with Akshar Square, the most anticipated under-construction commercial landmark in Bodakdev. Offering a strategic blend of high-street showrooms and elite office spaces, this project is meticulously designed for investors who want to enter the market at a competitive price point while securing long-term capital gains.\n\nCustomizable Spaces for Global Standards: Whether you are looking for a massive retail flagship or a boutique corporate headquarters, Akshar Square provides the ultimate flexibility:\n\n• Bare Shell Showrooms: Design your brand's presence from the ground up with spaces offering maximum frontage and heavy pedestrian traffic.\n• Grade A Office Units: Attract prestigious corporate tenants with high-quality infrastructure, ensuring sustainable and premium rental yields.\n• Strategic Bodakdev Location: Situated in Ahmedabad West's most affluent commercial pocket, guaranteeing your business unparalleled connectivity and status.\n\nInvest Early with Yuga Realtors: Akshar Square is currently the most desirable commercial project for those seeking exciting returns on investment within a flexible budget. As an under-construction project, it offers the perfect window for smart investors to secure a \"Bare Shell\" unit before prices peak.",
+    amenities: ["Bare Shell Showrooms", "Grade A Offices", "High-Street Frontage", "Under Construction", "Flexible Budget", "Premium Rental Yield", "Strategic Location", "Prestigious Address"],
+    yearBuilt: 2026,
   },
   {
     id: 5,
@@ -185,6 +186,8 @@ export default function YugaProperties() {
                         ? "Grade A Office Space for Sale in Harmony Icon Thaltej Ahmedabad"
                         : prop.title === "World Trade Tower"
                         ? "World Trade Tower Prahlad Nagar SG Highway Commercial Office Space Ahmedabad West"
+                        : prop.title === "Akshar Square"
+                        ? "Akshar Square Bodakdev Commercial Showroom and Office Space Ahmedabad West"
                         : `${prop.title} — ${prop.beds}BHK ${prop.status} property in ${prop.location} by Yuga Realtors`
                     }
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"

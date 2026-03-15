@@ -198,6 +198,8 @@ export default function PropertyModal({
                     ? "Prime Investment at Akshar Square, Bodakdev: High-Visibility Showrooms & Grade A Offices"
                     : property.title === "Zaveri Priviera"
                     ? "Elevate Your Business at Zaveri Priviera: Premium Commercial Spaces on 132 Ft Ring Road"
+                    : property.title === "KP Epitome"
+                    ? "Invest in Grandeur: KP Epitome, Prahlad Nagar – The Ultimate 3-Tower Commercial Landmark"
                     : property.title}
                 </h2>
                 <div

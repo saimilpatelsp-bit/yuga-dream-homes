@@ -6,6 +6,7 @@ import prop2 from "@/assets/property-2.jpg";
 import prop3 from "@/assets/property-3.jpg";
 import aksharImg from "@/assets/akshar-square.jpg";
 import privieraImg from "@/assets/zaveri-priviera.jpg";
+import kpEpitomeImg from "@/assets/kp-epitome.png";
 import { type Property } from "@/components/PropertyModal";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import OptimizedImage from "@/components/OptimizedImage";

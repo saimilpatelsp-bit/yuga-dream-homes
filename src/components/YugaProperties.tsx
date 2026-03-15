@@ -189,6 +189,8 @@ export default function YugaProperties() {
                         ? "World Trade Tower Prahlad Nagar SG Highway Commercial Office Space Ahmedabad West"
                         : prop.title === "Akshar Square"
                         ? "Akshar Square Bodakdev Commercial Showroom and Office Space Ahmedabad West"
+                        : prop.title === "Zaveri Priviera"
+                        ? "Zaveri Priviera Nehrunagar 132 Ft Ring Road Commercial Office and Retail Space Ahmedabad West"
                         : `${prop.title} — ${prop.beds}BHK ${prop.status} property in ${prop.location} by Yuga Realtors`
                     }
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"

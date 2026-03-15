@@ -66,6 +66,8 @@ export default function PropertyModal({
                 ? "World Trade Tower Prahlad Nagar SG Highway Commercial Office Space Ahmedabad West"
                 : property.title === "Akshar Square"
                 ? "Akshar Square Bodakdev Commercial Showroom and Office Space Ahmedabad West"
+                : property.title === "Zaveri Priviera"
+                ? "Zaveri Priviera Nehrunagar 132 Ft Ring Road Commercial Office and Retail Space Ahmedabad West"
                 : `${property.title} — luxury ${property.beds}BHK property in ${property.location} by Yuga Realtors`
             }
             loading="lazy"
@@ -192,6 +194,8 @@ export default function PropertyModal({
                     ? "Invest in a Global Landmark: World Trade Tower, Prahlad Nagar – SG Highway"
                     : property.title === "Akshar Square"
                     ? "Prime Investment at Akshar Square, Bodakdev: High-Visibility Showrooms & Grade A Offices"
+                    : property.title === "Zaveri Priviera"
+                    ? "Elevate Your Business at Zaveri Priviera: Premium Commercial Spaces on 132 Ft Ring Road"
                     : property.title}
                 </h2>
                 <div

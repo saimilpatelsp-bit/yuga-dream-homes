@@ -6,6 +6,7 @@ import prop2 from "@/assets/property-2.jpg";
 import prop3 from "@/assets/property-3.jpg";
 import aksharImg from "@/assets/akshar-square.jpg";
 import privieraImg from "@/assets/zaveri-priviera.jpg";
+import kpEpitomeImg from "@/assets/kp-epitome.png";
 import { type Property } from "@/components/PropertyModal";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import OptimizedImage from "@/components/OptimizedImage";
@@ -101,20 +102,20 @@ const allProperties: Property[] = [
   },
   {
     id: 6,
-    image: prop3,
-    price: "₹2.4 Cr",
-    title: "Koramangala Studio",
-    location: "Koramangala, Bangalore",
-    beds: 2,
-    baths: 2,
-    sqft: "1,450",
-    badge: "Sold",
-    badgeAccent: false,
-    status: "Sold",
+    image: kpEpitomeImg,
+    price: "₹5.5 Cr",
+    title: "KP Epitome",
+    location: "Makarba, Ahmedabad",
+    beds: 3,
+    baths: 3,
+    sqft: "3,520",
+    badge: "Premium",
+    badgeAccent: true,
+    status: "Ready to Move",
     description:
-      "A sleek 2-bedroom studio in the heart of Koramangala — Bangalore's trendiest neighbourhood. Ideal for young professionals seeking modern design and walkable urban living.",
-    amenities: ["Rooftop Lounge", "Co-working Space", "EV Charging", "Concierge", "Gym", "Bicycle Storage"],
-    yearBuilt: 2022,
+      "The Pinnacle of Prahlad Nagar Real Estate: If you are searching for a high-performance property investment in Ahmedabad West, KP Epitome offers the perfect blend of scale and strategic location. Nestled in the premium Prahlad Nagar belt just off the SG Highway, this ready-to-move commercial masterpiece is designed for businesses that demand a prestigious presence and investors who seek long-term stability.\n\nUnrivaled Scale and Versatility: KP Epitome stands out with its massive 3.52-acre campus, making it one of the most spacious commercial developments in the region. With its iconic 3-tower architecture, the project offers a diverse range of configurations to fit your specific investment goals:\n\n• Strategic Visibility: Prime positioning ensures high footfall and maximum brand exposure for retail and corporate offices alike.\n• Diverse Configurations: Whether you need a boutique office or a large-scale corporate floor, the vast dimensions of these three towers cater to all budget ranges.\n• Ready-to-Move Advantage: Skip the construction delays and start generating rental income or scale your business operations immediately.\n\nPartner with Yuga Realtors: At Yuga Realtors, we identify assets that offer exciting returns on investment. KP Epitome represents the \"gold standard\" of commercial real estate in Ahmedabad West. Let our 10+ years of expertise guide you to the right unit in this desirable landmark.",
+    amenities: ["3-Tower Design", "3.52 Acre Campus", "Ready to Move", "Strategic Visibility", "Diverse Configurations", "Premium Rental Yield", "Prime SG Highway", "Corporate Hub"],
+    yearBuilt: 2024,
   },
 ];
 function getWhatsAppUrl(prop: Property) {
@@ -191,6 +192,8 @@ export default function YugaProperties() {
                         ? "Akshar Square Bodakdev Commercial Showroom and Office Space Ahmedabad West"
                         : prop.title === "Zaveri Priviera"
                         ? "Zaveri Priviera Nehrunagar 132 Ft Ring Road Commercial Office and Retail Space Ahmedabad West"
+                        : prop.title === "KP Epitome"
+                        ? "KP Epitome Prahlad Nagar SG Highway 3-Tower Commercial Project Office Space Ahmedabad West"
                         : `${prop.title} — ${prop.beds}BHK ${prop.status} property in ${prop.location} by Yuga Realtors`
                     }
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"

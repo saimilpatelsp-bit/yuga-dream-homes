@@ -4,6 +4,7 @@ import prop1 from "@/assets/harmony-icon.jpg";
 import wttImg from "@/assets/world-trade-tower.jpg";
 import prop2 from "@/assets/property-2.jpg";
 import prop3 from "@/assets/property-3.jpg";
+import aksharImg from "@/assets/akshar-square.jpg";
 import { type Property } from "@/components/PropertyModal";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import OptimizedImage from "@/components/OptimizedImage";

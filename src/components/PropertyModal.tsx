@@ -64,6 +64,8 @@ export default function PropertyModal({
                 ? "Grade A Office Space for Sale in Harmony Icon Thaltej Ahmedabad"
                 : property.title === "World Trade Tower"
                 ? "World Trade Tower Prahlad Nagar SG Highway Commercial Office Space Ahmedabad West"
+                : property.title === "Akshar Square"
+                ? "Akshar Square Bodakdev Commercial Showroom and Office Space Ahmedabad West"
                 : `${property.title} — luxury ${property.beds}BHK property in ${property.location} by Yuga Realtors`
             }
             loading="lazy"
